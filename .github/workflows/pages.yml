@@ -20,7 +20,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Репозиторий создан с хешами SHA-256, а actions/checkout умеет только SHA-1
+      # («couldn't find remote ref»). Поэтому код скачиваем обычным git clone — он понимает оба формата.
+      - name: Скачать код
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
