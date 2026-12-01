@@ -1,0 +1,229 @@
+.scale {
+  padding-block: 20px;
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.item {
+  position: relative;
+}
+
+/* Телефон: между шагами разделитель, 24 до и 24 после. */
+.item + .item {
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.item + .item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--c-divider);
+}
+
+.step {
+  display: block;
+}
+
+.step:focus-visible {
+  outline-offset: -2px;
+}
+
+.top {
+  padding: 0 20px 12px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.range {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* Шеврон — по строке числа. */
+.arrow {
+  flex: none;
+  margin-top: calc((var(--d2-lh) - 24px) / 2);
+  margin-left: auto;
+  transition: transform 0.15s ease;
+}
+
+.text {
+  margin-top: var(--sp-3);
+}
+
+.bottom {
+  margin: 0 20px;
+  padding: var(--plaque-pad);
+  border-radius: var(--plaque-r);
+  background: var(--c-bg);
+}
+
+.list {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+/* Список с маркерами: точка 5. */
+.list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Компьютер: шаги на линии ---------- */
+
+@media (min-width: 1200px) {
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    padding-block: 0;
+    container: scale / inline-size;
+  }
+
+  /* Узкий компьютер: «месяцев» и «года» у всех шагов встают под число — одинаково во всех колонках. */
+  @container scale (max-width: 1239px) {
+    .range {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+  }
+
+  /* Верх и низ шагов ровняются по самому высокому — сетка на всю шкалу. */
+  .item,
+  .step {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .item + .item {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .item + .item::before {
+    display: none;
+  }
+
+  .top {
+    position: relative;
+    padding: 32px 32px 40px;
+  }
+
+  /* Разделитель колонок — только в белой части, линию не режет. */
+  .item + .item .top::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 16px;
+    left: 0;
+    width: 1px;
+    background: var(--c-divider);
+  }
+
+  .bottom {
+    position: relative;
+    margin: 0;
+    padding: 40px 32px 32px;
+    border-radius: 0;
+    background: var(--c-fill);
+  }
+
+  /* Отметка-точка 16, обводка 2. */
+  .bottom::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 32px;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--c-ink);
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  /* Линия 2 px через все шаги. */
+  .bottom::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 2px;
+    background: var(--c-ink);
+  }
+
+  .item:first-child .bottom::after {
+    left: 32px;
+  }
+
+  .item:last-child .bottom::after {
+    right: 33px;
+  }
+
+  /* Стрелка-шеврон на конце: малыш растёт дальше. */
+  .item:last-child .top::after {
+    content: '';
+    position: absolute;
+    right: 27px;
+    bottom: -10px;
+    z-index: 3;
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4l7 6-7 6' fill='none' stroke='%2316161D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / 20px 20px;
+  }
+
+  .text {
+    margin-top: var(--sp-3);
+  }
+
+  .list li::before {
+    top: 11px;
+  }
+}
+
+/* Наведение — только мышью: шаг подсвечивается целиком, сверху и снизу. */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .top,
+  .bottom {
+    transition: background-color 0.15s ease;
+  }
+
+  .step:hover .top {
+    background: var(--c-scale-top-hover);
+  }
+
+  .step:hover .bottom {
+    background: var(--c-scale-bottom-hover);
+  }
+
+  .step:hover .arrow {
+    transform: translateX(3px);
+  }
+}

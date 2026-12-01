@@ -1,0 +1,62 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--btn-h);
+  padding: 0 32px;
+  border-radius: 999px;
+  font-size: var(--t1-size);
+  line-height: var(--t1-lh);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.dark {
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.light {
+  background: #fff;
+  color: var(--c-ink);
+  padding-inline: 24px;
+}
+
+/* Отклик нажатия на телефоне — только у кнопок (spec/03, раздел 12). */
+.dark:active {
+  background: var(--c-dark-active);
+}
+
+.light:active {
+  background: var(--c-light-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark:hover {
+    background: var(--c-dark-hover);
+  }
+
+  .light:hover {
+    background: var(--c-light-hover);
+  }
+
+  .dark:active {
+    background: var(--c-dark-active);
+  }
+
+  .light:active {
+    background: var(--c-light-active);
+  }
+}
+
+@media (min-width: 1200px) {
+  .button {
+    width: auto;
+  }
+
+  .light {
+    padding-inline: 32px;
+  }
+}

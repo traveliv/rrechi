@@ -1,0 +1,298 @@
+/*
+ * Токены дизайн-системы «Основа» — spec/03 (значения: телефон / компьютер).
+ * Только px (владелец, 13 ноября). Начертания только 400 и 600.
+ *
+ * Экраны:
+ *   телефон  — до 767 px;
+ *   планшет  — 768–1199 px: раскладка телефона, колонка до 720 px по центру;
+ *   компьютер — от 1200 px: раскладка компьютера, контент до 1312 px.
+ * Ширины в @media повторяются в модулях компонентов — меняйте вместе.
+ */
+
+:root {
+  /* Цвета — spec/03, раздел 4 */
+  --c-bg: #eeecfb; /* фон страницы и плашка */
+  --c-fill: #f5f3fc; /* заливка под линией шкалы на компьютере — исключение */
+  --c-tile: #fff;
+  --c-ink: #16161d;
+  --c-ink-2: rgb(22 22 29 / 0.66); /* второй текст: вводка, подпись, сноска */
+  --c-divider: rgb(22 22 29 / 0.12);
+  --c-on-dark-2: rgb(255 255 255 / 0.66);
+  --c-logo-dot: #ff7a2b; /* только точка логотипа */
+
+  /* Линии развития — только у своей линии и всегда с её названием */
+  --c-understanding: #afd0fd;
+  --c-attention: #ffbc58;
+  --c-imitation: #b89cff;
+  --c-play: #ffa1ff;
+
+  /* Состояния */
+  --c-dark-hover: #33333d;
+  --c-dark-active: #000;
+  --c-light-hover: #eeecfb;
+  --c-light-active: #e5e1f8;
+  --c-scale-top-hover: #fafafd;
+  --c-scale-bottom-hover: #efedf9;
+
+  /* Заглушки до съёмки */
+  --c-photo-stub: #d7d3eb;
+  --c-video-stub: #2f2f38;
+
+  --shadow-bar: 0 1px 2px rgb(22 22 29 / 0.05), 0 10px 28px rgb(22 22 29 / 0.07);
+
+  --font: var(--font-golos), 'Golos Text', Arial, sans-serif;
+
+  /* Пять ступеней шрифта — spec/03, раздел 3. Телефон. */
+  --d1-size: 44px;
+  --d1-lh: 44px;
+  --d1-ls: -0.04em;
+  --d2-size: 32px;
+  --d2-lh: 34px;
+  --d2-ls: -0.02em;
+  --d3-size: 24px;
+  --d3-lh: 28px;
+  --d3-ls: -0.01em;
+  --t1-size: 16px;
+  --t1-lh: 22px;
+  --t2-size: 14px;
+  --t2-lh: 20px;
+
+  /* Пять отступов — spec/03, раздел 6. Телефон. */
+  --sp-1: 4px; /* подпись ↔ её строка */
+  --sp-2: 8px; /* заголовок в плитке → текст; плитка ↔ плитка; метка группы → плитки */
+  --sp-3: 12px; /* заголовок блока → вводка; абзацы; текст → плашка; плитка → сноска */
+  --sp-4: 24px; /* вводка → тело; над меткой группы; → кнопка; тело → ссылка под блоком */
+  --sp-5: 72px; /* между блоками */
+  --hero-pad: 96px; /* первый экран: от шапки до текста и от кнопки до следующего блока */
+
+  /* Поля и края — spec/03, раздел 1. Телефон. */
+  --page-pad: 16px;
+  --wrap-max: 100%;
+  --bar-pad: 8px; /* поле страницы у шапки */
+  --tile-pad: 20px;
+  --tile-r: 24px;
+  --plaque-pad: 16px;
+  --plaque-r: 16px;
+  --btn-h: 52px;
+  --tab-h: 32px; /* ярлык закладки */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --wrap-max: 752px; /* 720 + поля */
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --d1-size: 96px;
+    --d1-lh: 96px;
+    --d1-ls: -0.045em;
+    --d2-size: 52px;
+    --d2-lh: 54px;
+    --d3-size: 32px;
+    --d3-lh: 36px;
+    --t1-size: 18px;
+    --t1-lh: 26px;
+    --t2-size: 16px;
+    --t2-lh: 22px;
+
+    --sp-2: 12px;
+    --sp-3: 16px;
+    --sp-4: 40px;
+    --sp-5: 136px;
+    --hero-pad: 160px;
+
+    --page-pad: 64px;
+    --wrap-max: 1440px; /* 1312 + поля */
+    --bar-pad: 64px;
+    --tile-pad: 32px;
+    --tile-r: 32px;
+    --plaque-pad: 24px;
+    --plaque-r: 20px;
+    --btn-h: 60px;
+    --tab-h: 36px;
+  }
+}
+
+/* ---------- Основа ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(h1, h2, h3, p, ul, ol, li, dl, dd, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-size: var(--t1-size);
+  line-height: var(--t1-lh);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent; /* телефон без серой вспышки касания */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+[data-tone='dark'] :focus-visible {
+  outline-color: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Ступени шрифта: Д1–Д3, Т1–Т2 ---------- */
+
+.d1,
+.d2,
+.d3 {
+  font-weight: 600;
+}
+
+/* Заголовки страницы и блоков переносятся ровными строками. У вводок и сносок перенос обычный. */
+.d1,
+.d2 {
+  text-wrap: balance;
+}
+
+.d1 {
+  font-size: var(--d1-size);
+  line-height: var(--d1-lh);
+  letter-spacing: var(--d1-ls);
+}
+
+.d2 {
+  font-size: var(--d2-size);
+  line-height: var(--d2-lh);
+  letter-spacing: var(--d2-ls);
+}
+
+.d3 {
+  font-size: var(--d3-size);
+  line-height: var(--d3-lh);
+  letter-spacing: var(--d3-ls);
+}
+
+.t1 {
+  font-size: var(--t1-size);
+  line-height: var(--t1-lh);
+}
+
+.t2 {
+  font-size: var(--t2-size);
+  line-height: var(--t2-lh);
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--c-ink-2);
+}
+
+/* ---------- Сетка страницы ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* Между последним блоком и подвалом — тот же шаг, что между блоками. */
+.page {
+  padding-bottom: var(--sp-5);
+}
+
+/* Блоки страницы идут через 72 / 136. */
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Действие под блоком (кнопка или лист ожидания): после тела блока 40 / 24. */
+.block-action {
+  margin-top: var(--sp-4);
+}

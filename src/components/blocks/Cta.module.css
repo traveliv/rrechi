@@ -1,0 +1,22 @@
+.tile {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.text {
+  max-width: 640px;
+  margin-top: var(--sp-3);
+  color: var(--c-on-dark-2);
+}
+
+@media (min-width: 1200px) {
+  .tile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+  }
+}

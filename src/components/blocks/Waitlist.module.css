@@ -1,0 +1,94 @@
+.form {
+  width: 100%;
+  max-width: 640px;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--c-ink-2);
+}
+
+.row {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+/* Поле — та же высота, что у кнопки; белое на фоне страницы, на тёмной плитке — тоже белое. */
+.input {
+  width: 100%;
+  height: var(--btn-h);
+  padding: 0 24px;
+  border: 1px solid var(--c-divider);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-ink);
+  font: inherit;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--c-ink);
+}
+
+.button {
+  height: var(--btn-h);
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.note {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-2);
+}
+
+.consent {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.done {
+  max-width: 640px;
+}
+
+.form[data-tone='light'] .label,
+.form[data-tone='light'] .note {
+  color: var(--c-on-dark-2);
+}
+
+.form[data-tone='light'] .button {
+  background: #fff;
+  color: var(--c-ink);
+}
+
+.done[data-tone='light'] {
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--c-dark-hover);
+  }
+
+  .form[data-tone='light'] .button:hover {
+    background: var(--c-light-hover);
+  }
+}
+
+@media (min-width: 1200px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .button {
+    padding: 0 32px;
+  }
+}

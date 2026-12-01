@@ -1,0 +1,39 @@
+.strip {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(var(--tab-color), var(--tab-color));
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: var(--tab-h);
+  padding: 0 16px;
+  border-radius: 0 0 12px 0;
+  background: var(--tab-color);
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+/* Плавный переход от ярлыка к полосе: вогнутый уголок справа. */
+.tab::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: calc(100% - 0.75px);
+  width: 13px;
+  height: 13px;
+  background: radial-gradient(circle at 13px 13px, transparent 12px, var(--tab-color) 12.5px);
+}
+
+@media (min-width: 1200px) {
+  .tab {
+    padding: 0 24px;
+    border-radius: 0 0 16px 0;
+  }
+}

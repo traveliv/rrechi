@@ -1,0 +1,159 @@
+/* Метка группы: Т1 600, до плиток 12 / 8, над ней 40 / 24. */
+.label {
+  margin-bottom: var(--sp-2);
+}
+
+.label + * {
+  margin-top: 0;
+}
+
+.l2,
+.l3 {
+  display: none;
+}
+
+.game,
+.rows,
+.result {
+  margin-bottom: var(--sp-4);
+}
+
+.game {
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.meta {
+  margin-top: var(--sp-2);
+}
+
+.rows {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.row {
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.fill {
+  padding: 16px 20px;
+  border-radius: var(--tile-r);
+  background: var(--c);
+}
+
+.skill,
+.nextText {
+  margin-top: 4px;
+}
+
+.next {
+  padding: 20px;
+}
+
+.result {
+  margin-bottom: 0;
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.resultText {
+  margin-top: var(--sp-2);
+}
+
+.action {
+  margin-top: var(--sp-4);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    display: grid;
+    grid-template-columns: 10fr 11fr 11fr 10fr;
+    grid-template-areas:
+      'l1 l2 l3 l4'
+      'g r r it';
+    gap: 12px;
+  }
+
+  .label,
+  .game,
+  .rows,
+  .result {
+    margin: 0;
+  }
+
+  .l1 {
+    grid-area: l1;
+  }
+
+  .l2 {
+    display: block;
+    grid-area: l2;
+  }
+
+  .l3 {
+    display: block;
+    grid-area: l3;
+  }
+
+  .l4 {
+    grid-area: l4;
+  }
+
+  .lp,
+  .nextLabel {
+    display: none;
+  }
+
+  .game {
+    grid-area: g;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .meta {
+    margin-top: 12px;
+  }
+
+  .rows {
+    grid-area: r;
+    gap: 12px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fill {
+    padding: 24px 32px;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+  }
+
+  .nextText {
+    margin-top: 0;
+  }
+
+  .result {
+    grid-area: it;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .resultText {
+    margin-top: 12px;
+  }
+}
