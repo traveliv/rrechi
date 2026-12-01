@@ -1,0 +1,213 @@
+.inner {
+  position: relative;
+  padding-block: var(--hero-pad);
+}
+
+/* ---------- Облачка ---------- */
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lane {
+  position: absolute;
+}
+
+/* Телефон: две дорожки над текстом — слева и справа. */
+.lane0 {
+  top: 2%;
+  left: var(--page-pad);
+}
+
+.lane1 {
+  top: 10%;
+  right: var(--page-pad);
+}
+
+.lane2,
+.lane3 {
+  display: none;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-grid;
+  place-items: center;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 20% 100%;
+  animation: bubble 11s ease-in-out infinite;
+}
+
+/* Хвостик облачка. */
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.lane1 .bubble {
+  left: auto;
+  right: 0;
+  transform-origin: 80% 100%;
+}
+
+.lane1 .bubble::after {
+  left: auto;
+  right: 22px;
+}
+
+.word {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.word i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+  4% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.96);
+  }
+}
+
+/* Без движения — первое слово каждой дорожки стоит на месте. */
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+
+  .bubble:first-child {
+    opacity: 1;
+  }
+}
+
+/* ---------- Текст ---------- */
+
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.title {
+  max-width: 9.6em;
+}
+
+/* Возраст — белым, отдельной строкой. */
+.ageLine {
+  display: block;
+  margin-top: 0.14em;
+}
+
+.age {
+  display: inline-block;
+  padding: 0.04em 0.28em 0.1em;
+  border-radius: 999px;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.lead {
+  max-width: 352px;
+  margin-top: var(--sp-3);
+}
+
+.button {
+  margin-top: var(--sp-4);
+}
+
+@media (min-width: 1200px) {
+  /* Слова — слева над текстом и справа от него; в колонку текста не заходят. */
+  .lane0 {
+    top: 6%;
+    left: calc(var(--page-pad) + 1%);
+  }
+
+  .lane1 {
+    top: 12%;
+    left: 70%;
+    right: auto;
+  }
+
+  .lane2 {
+    display: block;
+    top: 42%;
+    left: 80%;
+  }
+
+  .lane3 {
+    display: block;
+    top: 72%;
+    left: 70%;
+  }
+
+  .lane1 .bubble {
+    left: 0;
+    right: auto;
+    transform-origin: 20% 100%;
+  }
+
+  .lane1 .bubble::after {
+    left: 22px;
+    right: auto;
+  }
+
+  .bubble {
+    height: 48px;
+    padding: 0 20px;
+  }
+
+  .word {
+    gap: 8px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .text {
+    align-items: flex-start;
+  }
+
+  .lead {
+    max-width: 640px;
+  }
+}

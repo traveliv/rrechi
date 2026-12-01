@@ -1,0 +1,548 @@
+/*
+ * «Сейчас главное». Размеры — с доски `age-6-12-biz` (1440 / 390).
+ * Телефон и планшет — карточки друг под другом; компьютер — колонки, стык и карточка игры рядом с видео.
+ */
+
+.row {
+  position: relative;
+}
+
+/* ---------- Телефон ---------- */
+
+.joint {
+  display: none;
+}
+
+.top {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.quote {
+  padding: 20px 20px 0;
+}
+
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.signText {
+  display: grid;
+  gap: 4px;
+}
+
+.who {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  color: var(--c-ink-2);
+}
+
+.cols {
+  padding: 0 20px 20px;
+}
+
+.col {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-divider);
+  text-align: left;
+  cursor: default;
+}
+
+.colBody,
+.lineName,
+.lineText {
+  display: block;
+}
+
+.lineText {
+  margin-top: 4px;
+}
+
+.gameRow {
+  display: none;
+}
+
+/* Карточка игры */
+.card {
+  position: relative;
+  z-index: 3;
+  margin-top: var(--sp-2);
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+  --play: 56px;
+}
+
+.stack {
+  display: grid;
+  isolation: isolate;
+}
+
+.game {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  z-index: 2;
+  transition: visibility 0s linear 0s;
+}
+
+.game[data-off] {
+  z-index: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 0.2s;
+}
+
+.tabWrap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tab-h);
+}
+
+.media {
+  display: flex;
+  flex-direction: column;
+}
+
+.right {
+  display: contents;
+}
+
+.head {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(var(--tab-h) + 12px) 20px 20px;
+}
+
+.name {
+  order: 1;
+}
+
+.pill {
+  order: 2;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--c-bg);
+}
+
+.lead {
+  order: 3;
+  margin-top: 8px;
+}
+
+.video {
+  order: 2;
+  padding: 8px;
+  border-radius: var(--tile-r);
+  background: var(--c-ink);
+  --frame-r: 16px;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 0;
+  padding: 12px 12px 8px;
+  border-radius: 16px;
+  color: #fff;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.next:active {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.nextName,
+.nextSub {
+  display: block;
+}
+
+.nextSub {
+  margin-top: 4px;
+  color: var(--c-on-dark-2);
+}
+
+.nextArrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.do {
+  order: 3;
+  padding: 20px;
+}
+
+.kit {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.kit b {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.kitIcon {
+  justify-self: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--c-ink);
+}
+
+.steps {
+  margin-top: 12px;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.steps li + li {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-divider);
+}
+
+.steps b {
+  font-weight: 600;
+}
+
+/* Номер шага — квадрат 28, скругление 8: на телефоне лавандовый (шаги на белом). */
+.num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: calc((var(--t1-lh) - 28px) / 2);
+  border-radius: 8px;
+  background: var(--c-bg);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.more {
+  order: 4;
+  padding: 0 20px 20px;
+}
+
+.rest {
+  margin-top: 4px;
+}
+
+/* Смена игры: прежнее гаснет за 0,09 с, новое проявляется за 0,11 с; тёмное окно видео не мигает. */
+.head,
+.do > *,
+.more,
+.next {
+  transition: opacity 0.11s ease-out 0.09s;
+}
+
+.game[data-off] .head,
+.game[data-off] .do > *,
+.game[data-off] .more,
+.game[data-off] .next {
+  opacity: 0;
+  transition: opacity 0.09s ease-in 0s;
+}
+
+.video,
+.do {
+  transition: opacity 0.11s ease-out 0.09s;
+}
+
+.game[data-off] .video,
+.game[data-off] .do {
+  opacity: 0;
+  transition: opacity 0s linear 0.2s;
+}
+
+/* ---------- Компьютер ---------- */
+@media (min-width: 1200px) {
+  .joint {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    bottom: -44px;
+    width: 50%;
+    height: 45px;
+    background: var(--c);
+    opacity: 0;
+    transition: opacity 0.09s ease-in 0s;
+  }
+
+  .joint[data-side='0'] {
+    left: 0;
+  }
+
+  .joint[data-side='1'] {
+    right: 0;
+  }
+
+  .joint[data-on] {
+    opacity: 1;
+    transition: opacity 0.11s ease-out 0.09s;
+  }
+
+  .top {
+    transition:
+      border-bottom-left-radius 0.04s ease 0.07s,
+      border-bottom-right-radius 0.04s ease 0.07s;
+  }
+
+  .top[data-active='0'] {
+    border-bottom-left-radius: 0;
+  }
+
+  .top[data-active='1'] {
+    border-bottom-right-radius: 0;
+  }
+
+  .quote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 32px 32px 40px;
+    border-bottom: 1px solid var(--c-divider);
+  }
+
+  .q {
+    max-width: 720px;
+  }
+
+  .sign {
+    margin-top: 0;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    cursor: pointer;
+  }
+
+  .col[aria-pressed='true'] {
+    cursor: default;
+  }
+
+  .col + .col {
+    border-left: 1px solid var(--c-divider);
+  }
+
+  .colBody {
+    flex: 1;
+    padding: 40px 32px 16px;
+  }
+
+  .lineText {
+    max-width: 540px;
+  }
+
+  .gameRow {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+    padding: 0 32px;
+    transition: background-color 0.15s ease;
+  }
+
+  .gameRow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--c);
+    opacity: 0;
+    transition: opacity 0.09s ease-in 0s;
+  }
+
+  .col[aria-pressed='true'] .gameRow::before {
+    opacity: 1;
+    transition: opacity 0.11s ease-out 0.09s;
+  }
+
+  .vi {
+    flex: none;
+  }
+
+  .show {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    transition:
+      opacity 0.11s ease-out 0.09s,
+      visibility 0s linear 0.09s;
+  }
+
+  .col[aria-pressed='true'] .show {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.09s ease-in 0s,
+      visibility 0s linear 0.09s;
+  }
+
+  .showArrow {
+    width: 20px;
+    height: 20px;
+    transform: rotate(90deg);
+  }
+
+  .card {
+    margin-top: 12px;
+    padding: 32px;
+    overflow: visible;
+    --play: 72px;
+  }
+
+  .tabWrap,
+  .next {
+    display: none;
+  }
+
+  .media {
+    display: grid;
+    grid-template-columns: 11fr 8fr;
+    column-gap: 5%;
+    align-items: start;
+  }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video {
+    order: 0;
+    padding: 10px;
+    border-radius: 20px;
+    --frame-r: 10px;
+  }
+
+  .head {
+    padding: 0;
+  }
+
+  .pill {
+    order: 0;
+    margin: 0;
+  }
+
+  .name {
+    margin-top: 4px;
+  }
+
+  .lead {
+    margin-top: 12px;
+  }
+
+  .do {
+    margin-top: 16px;
+    padding: 24px 24px 8px;
+    border-radius: 20px;
+    background: var(--c-bg);
+  }
+
+  .kit {
+    column-gap: 16px;
+  }
+
+  .kitIcon {
+    width: 20px;
+    height: 20px;
+    color: var(--c-ink-2);
+  }
+
+  .steps {
+    margin-top: 6px;
+  }
+
+  .steps li,
+  .steps li + li {
+    column-gap: 16px;
+    margin: 0;
+    padding: 14px 0;
+  }
+
+  /* На лавандовой плашке номер чёрный: лавандовый там пропадёт. */
+  .num {
+    margin-top: 0;
+    background: var(--c-ink);
+    color: #fff;
+  }
+
+  .more {
+    margin-top: 16px;
+    padding: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .col[aria-pressed='false']:hover .gameRow {
+    background: var(--c-bg);
+  }
+
+  .next:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joint,
+  .top,
+  .gameRow,
+  .gameRow::before,
+  .show,
+  .game,
+  .game * {
+    transition: none !important;
+  }
+}

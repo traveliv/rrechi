@@ -1,0 +1,17 @@
+.note {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--sp-3);
+}
+
+/* Значок — по середине первой строки + 0,09 кегля (spec/03, раздел 13). */
+.icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (min-width: 1200px) {
+  .icon {
+    margin-top: 3px;
+  }
+}

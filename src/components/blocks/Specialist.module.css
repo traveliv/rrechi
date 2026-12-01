@@ -1,0 +1,114 @@
+/* Телефон: плитка «кто показывает» раскрывается — её заголовок и текст встают на фон страницы над фото. */
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  display: contents;
+}
+
+.title {
+  order: -2;
+}
+
+.text {
+  order: -1;
+  margin-top: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-photo-stub);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--sp-2);
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.fact {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.accent {
+  margin-top: var(--sp-2);
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.accentText {
+  margin-top: var(--sp-2);
+  color: var(--c-on-dark-2);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'photo card'
+      'photo accent';
+    gap: 12px;
+  }
+
+  .photo {
+    grid-area: photo;
+    aspect-ratio: auto;
+  }
+
+  .card {
+    grid-area: card;
+    display: block;
+    padding: var(--tile-pad);
+    border-radius: var(--tile-r);
+    background: var(--c-tile);
+  }
+
+  .text {
+    margin-bottom: 0;
+  }
+
+  /* Факты внутри плитки: разделитель сверху, подпись слева. */
+  .facts {
+    margin-top: 24px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--c-divider);
+    border-radius: 0;
+    background: none;
+  }
+
+  .fact {
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 16px;
+  }
+
+  .accent {
+    grid-area: accent;
+    margin-top: 0;
+  }
+}
+
+.action {
+  margin-top: var(--sp-4);
+}

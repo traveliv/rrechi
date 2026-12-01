@@ -1,0 +1,62 @@
+.grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--sp-2);
+}
+
+.item {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: calc(var(--tab-h) + 16px) var(--tile-pad) var(--tile-pad);
+  border-radius: var(--tile-r);
+  background-color: var(--c-tile);
+  transition: background-color 0.15s ease;
+}
+
+.name,
+.lead {
+  display: block;
+}
+
+.lead {
+  margin-top: 8px;
+  margin-bottom: 16px;
+  color: var(--c-ink-2);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* Стрелка в кружке: на сайте круг значит действие. */
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 36px;
+  height: 36px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: var(--c-bg);
+  transition: transform 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .go {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    padding-top: calc(var(--tab-h) + 24px);
+  }
+}

@@ -1,0 +1,90 @@
+/* В подвале один размер текста на обоих экранах — 16 / 22, как на досках. */
+.footer {
+  display: grid;
+  gap: 28px;
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--c-divider);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.brand {
+  justify-self: start;
+}
+
+.logo {
+  height: 22px;
+  width: auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.head {
+  font-weight: 600;
+  color: var(--c-ink-2);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.link {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+/* Поле нажатия занимает промежуток между строками списка. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -4px -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.bottom {
+  display: grid;
+  gap: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-divider);
+  color: var(--c-ink-2);
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .footer {
+    grid-template-columns: 212px minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 40px;
+    padding: 56px 0 64px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 32px;
+  }
+}

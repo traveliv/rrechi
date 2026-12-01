@@ -1,0 +1,14 @@
+.action {
+  width: 100%;
+}
+
+.caption {
+  max-width: 640px;
+  margin-top: var(--sp-2);
+}
+
+@media (min-width: 1200px) {
+  .button {
+    width: auto;
+  }
+}

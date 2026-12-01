@@ -1,0 +1,149 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+
+/* ---------- «Так пишут в статьях» ---------- */
+
+.articles {
+  display: flex;
+  flex-direction: column;
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.quote {
+  margin-top: var(--sp-3);
+  font-size: var(--d3-size);
+  line-height: var(--d3-lh);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ---------- «А вопросы остаются» ---------- */
+
+/* Над меткой группы 24 / 40: на телефоне метка отделена от плитки выше. */
+.questions {
+  padding-top: 16px;
+}
+
+.questionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+}
+
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--sp-2);
+}
+
+/* Значок ответа — стрелка в кружке, по первой строке (spec/03, раздел 13). */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-bg);
+}
+
+.mark svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Пример: тёмная плитка с закладкой «Пример» ---------- */
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 44px 8px 20px;
+  border-radius: var(--tile-r);
+  background-color: var(--c-ink);
+  color: #fff;
+}
+
+.exampleText {
+  padding: 0 12px;
+}
+
+.dim {
+  color: var(--c-on-dark-2);
+}
+
+.game {
+  margin-top: var(--sp-2);
+}
+
+.age,
+.exampleLead {
+  margin-top: var(--sp-3);
+}
+
+.exampleNote {
+  margin-top: var(--sp-2);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px;
+  }
+
+  /* Цитата прижата к низу плитки. */
+  .quote {
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+  .questions {
+    padding-top: 0;
+  }
+
+  .questionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .answer {
+    gap: 12px;
+  }
+
+  .mark {
+    width: 32px;
+    height: 32px;
+    margin-top: -1px;
+  }
+
+  .mark svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .example {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 40px;
+    padding: 52px 48px 16px 16px;
+  }
+
+  .exampleText {
+    padding: 0;
+  }
+}

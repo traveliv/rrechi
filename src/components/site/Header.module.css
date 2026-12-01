@@ -1,0 +1,258 @@
+/* Шапка — белая плашка над страницей: телефон 60, поля 8; компьютер 80, по краю контента. */
+.bar {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding: 8px var(--bar-pad) 0;
+}
+
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 60px;
+  padding: 0 6px 0 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-bar);
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+
+.logo {
+  height: 16px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- Пункты (компьютер) ---------- */
+
+.menu {
+  display: none;
+}
+
+.menuItem {
+  position: relative;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.chevron {
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 0 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.navButton[aria-expanded='true'] .chevron {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.divider {
+  display: none;
+  width: 1px;
+  height: 28px;
+  margin: 0 10px;
+  background: var(--c-divider);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  min-width: 240px;
+  padding: 8px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-bar);
+}
+
+.panelEnd {
+  left: auto;
+  right: 0;
+}
+
+.group + .group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--c-divider);
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+/* ---------- Меню телефона ---------- */
+
+.burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.burgerLines,
+.burgerLines::before {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.burgerLines {
+  position: relative;
+  transform: translateY(-3.5px);
+}
+
+.burgerLines::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+}
+
+.burger[aria-expanded='true'] .burgerLines {
+  transform: rotate(45deg);
+}
+
+.burger[aria-expanded='true'] .burgerLines::before {
+  transform: translateY(-7px) rotate(-90deg);
+}
+
+.mobilePanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-bar);
+}
+
+.mobileGroup + .mobileGroup {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-divider);
+}
+
+.mobileTitle {
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--c-ink-2);
+}
+
+.mobileGroup .group + .group {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navButton:hover,
+  .panelLink:hover,
+  .burger:hover {
+    background: var(--c-light-hover);
+  }
+
+  .navButton:active,
+  .panelLink:active {
+    background: var(--c-light-active);
+  }
+}
+
+/* ---------- Компьютер ---------- */
+
+@media (min-width: 1200px) {
+  .bar {
+    padding-top: 12px;
+  }
+
+  .header {
+    gap: 16px;
+    height: 80px;
+    padding: 0 16px 0 28px;
+    border-radius: 24px;
+  }
+
+  .logo {
+    height: 22px;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .divider {
+    display: block;
+  }
+
+  .navButton {
+    height: 48px;
+    padding: 0 18px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .burger,
+  .mobilePanel {
+    display: none !important;
+  }
+}
+
+/* Где мы: пункт и ссылка своей страницы — на фоне страницы (как «.xl.on» на досках). */
+.navButton[data-active],
+.panelLink[aria-current] {
+  background: var(--c-bg);
+}
