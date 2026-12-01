@@ -26,6 +26,13 @@ PORT=3000 node .next/standalone/server.js
 
 Адрес сайта для canonical, Open Graph и карты сайта задаётся в `.env` — пример в `.env.example`.
 
+## Превью на GitHub Pages
+
+Workflow `.github/workflows/pages.yml` собирает сайт готовыми страницами (`GITHUB_PAGES=true`:
+`output: 'export'`, адрес `/rrechi`) при каждом обновлении `main` и выкладывает на
+https://traveliv.github.io/rrechi/. Включить один раз: Settings → Pages → Source: **GitHub Actions**.
+Без сервера в превью не работает только приём почты листа ожидания (`src/app/api`).
+
 ## Где что лежит
 
 ```
