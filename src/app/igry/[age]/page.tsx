@@ -185,6 +185,9 @@ export default async function AgePageView({ params }: Props) {
               bottom: <p className="t1">{c.bottom}</p>,
             }))}
           />
+          <div className="block-action">
+            <StartAction age={slug} place="age_terms" />
+          </div>
         </section>
 
         <Cta

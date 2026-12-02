@@ -21,7 +21,7 @@ export type NowItem = { line: Line; text: string; nextLabel?: string; game: Game
  * выбранная полоса залита цветом линии, и цвет уходит под карточку игры (стык).
  * Смена игры в два такта: 0,09 + 0,11 с (владелец, 11 ноября).
  * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео.
- * Карточка — пример (вариант Б): полное — на странице игры.
+ * Карточка — пример (вариант Б): полное — на странице игры. Метки «Пример» нет (владелец, 2 декабря).
  */
 export function NowMain({ title, quote, items }: { title: string; quote: string; items: NowItem[] }) {
   const [active, setActive] = useState(0);
@@ -143,7 +143,6 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
 
                     <div className={s.right}>
                       <div className={s.head}>
-                        <p className={`t2 ${s.pill}`}>{t.example}</p>
                         <h3 id={`${uid}-n${i}`} className={`d3 ${s.name}`}>
                           {game.name}
                         </h3>
