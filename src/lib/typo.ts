@@ -1,30 +1,70 @@
 /**
  * Типографика текстов из папки content.
  *
- * В текстах «~» — неразрывный пробел: «по~плану», «снять~платок».
- * Ручных переносов не ставим (spec/03, раздел 7): висячее слово держим неразрывным пробелом.
- * Тире само прилипает к слову перед ним, чтобы строка не начиналась с «—».
+ * Неразрывные пробелы ставит правило, одно на весь сайт, — руками их в текстах не расставляем
+ * (владелец, 2 декабря: «переносы снова хромают»). Ручные склейки подгонялись под одну ширину доски
+ * и на другой ширине экрана рвали строки в случайных местах.
+ *
+ * Правило — строка не кончается на:
+ *   1) короткое слово: предлог, союз, частица, местоимение до двух букв («в», «и», «не», «он»)
+ *      и трёхбуквенный предлог («для», «при», «под», «над», «без», «про»);
+ *   2) число, за которым идёт слово или знак («7 месяцев», «2 года», «690 ₽»);
+ * и не начинается с:
+ *   3) тире;
+ *   4) частицы «ли», «же», «бы».
+ * Всё остальное переносит браузер: `text-wrap: pretty` у текста и `balance` у заголовков (globals.css).
+ *
+ * «~» остаётся для редких случаев, которых правило не знает: «Имя~Фамилия».
  */
 const NBSP = ' ';
 
 /** Ключи, значения которых не текст: адреса, идентификаторы, имена линий. */
 const RAW_KEYS = /^(href|src|id|slug|line|place|range)$/;
 
-export function typo(text: string): string {
-  return text.replace(/~/g, NBSP).replace(/ —/g, `${NBSP}—`);
+const LETTERS = 'А-Яа-яЁёA-Za-z';
+const SHORT_WORD = new RegExp(`^[${LETTERS}]{1,2}$`);
+const PREPOSITION_3 = /^(для|при|под|над|без|про)$/i;
+const PARTICLE = /^(ли|же|бы)(?=$|[.,;:!?»)…])/i;
+const DASH = /^[—–]/;
+const OPENING = /^[«„"(]+/;
+
+/** Нужен ли неразрывный пробел между соседними словами. */
+function glue(prev: string, next: string): boolean {
+  if (!prev || !next) return false;
+  if (DASH.test(next) || PARTICLE.test(next)) return true;
+  // Слово перед пробелом — без открывающих кавычек и скобок, после последней ручной склейки.
+  const word = (prev.split(NBSP).pop() ?? '').replace(OPENING, '');
+  if (PARTICLE.test(word)) return false;
+  if (SHORT_WORD.test(word) || PREPOSITION_3.test(word)) return true;
+  if (/\d$/.test(word) && new RegExp(`^[${LETTERS}₽%]`).test(next)) return true;
+  return false;
 }
 
-/** Применяет typo() ко всем текстам объекта. Типы не меняет. */
-export function typoDeep<T>(value: T, key = ''): T {
+export function typo(text: string): string {
+  const words = text.replace(/~/g, NBSP).split(' ');
+  let out = words[0] ?? '';
+  for (let i = 1; i < words.length; i++) {
+    out += (glue(words[i - 1], words[i]) ? NBSP : ' ') + words[i];
+  }
+  return out;
+}
+
+/**
+ * Применяет typo() ко всем текстам объекта. Типы не меняет.
+ * Описания для поиска (`meta`) остаются с обычными пробелами.
+ */
+export function typoDeep<T>(value: T, key = '', plain = false): T {
+  const isPlain = plain || key === 'meta';
   if (typeof value === 'string') {
-    return (RAW_KEYS.test(key) ? value : typo(value)) as T;
+    if (RAW_KEYS.test(key)) return value;
+    return (isPlain ? value.replace(/~/g, ' ') : typo(value)) as T;
   }
   if (Array.isArray(value)) {
-    return value.map((item) => typoDeep(item, key)) as T;
+    return value.map((item) => typoDeep(item, key, isPlain)) as T;
   }
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = typoDeep(v, k);
+    for (const [k, v] of Object.entries(value)) out[k] = typoDeep(v, k, isPlain);
     return out as T;
   }
   return value;

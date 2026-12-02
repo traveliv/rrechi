@@ -199,6 +199,7 @@ body {
   line-height: var(--t1-lh);
   font-weight: 400;
   font-variant-numeric: lining-nums;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent; /* телефон без серой вспышки касания */
@@ -258,9 +259,14 @@ video {
   font-weight: 600;
 }
 
-/* Заголовки страницы и блоков переносятся ровными строками. У вводок и сносок перенос обычный. */
+/*
+ * Переносы — одно правило на сайт (владелец, 2 декабря). Заголовки — ровными строками;
+ * у остального текста браузер сам не оставляет висячее слово (body { text-wrap: pretty }).
+ * Неразрывные пробелы ставит lib/typo.ts.
+ */
 .d1,
-.d2 {
+.d2,
+.d3 {
   text-wrap: balance;
 }
 

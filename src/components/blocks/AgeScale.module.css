@@ -76,17 +76,32 @@
   margin-top: var(--sp-2);
 }
 
-/* Список с маркерами: длинное тире (владелец, 2 декабря — вместо точки). */
+/* Список с маркерами: длинное тире и просвет после него — как строка-пример владельца (2 декабря). */
 .list li {
   position: relative;
-  padding-left: 1.25em;
+  padding-left: 2.25em;
 }
 
+/* Тире рисуем линией: длина не зависит от шрифта. */
 .list li::before {
-  content: '—';
+  content: '';
   position: absolute;
-  top: 0;
+  top: calc(var(--t1-lh) / 2 - 1px);
   left: 0;
+  width: 1.25em;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Компьютер: колонка шкалы узкая — тире и просвет короче, чтобы пункт реже уходил на вторую строку. */
+@media (min-width: 1200px) {
+  .list li {
+    padding-left: 1.6em;
+  }
+
+  .list li::before {
+    width: 1em;
+  }
 }
 
 /* ---------- Компьютер: шаги на линии ---------- */

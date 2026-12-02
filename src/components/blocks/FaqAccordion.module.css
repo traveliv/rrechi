@@ -95,10 +95,6 @@
   max-width: 70ch; /* строка ответа — до ~70 знаков */
 }
 
-.link {
-  margin-top: var(--sp-3);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .answer,
   .row[data-open] .answer,
@@ -140,8 +136,9 @@
 
 /*
  * Шкала «чище» (пока только главная — см. .scale-clean в globals.css).
- * Вопросы — строками с линиями между ними, обычным начертанием; жирным — только открытый вопрос.
- * Так вопрос видно отдельно от ответа, а шесть жирных строк подряд не сливаются.
+ * Вопрос — заголовком плитки (Д3), ответ — текстом (Т1): у них разный размер, поэтому они не смешиваются
+ * (владелец, 2 декабря: «вопрос и ответ одинакового размера, нет разницы, и всё смешивается»).
+ * Между вопросами — линии. На компьютере — один столбец: вопрос Д3 помещается в строку.
  */
 :global(.scale-clean) .tile,
 :global(.scale-clean) .column {
@@ -163,11 +160,15 @@
 }
 
 :global(.scale-clean) .question span {
-  font-weight: 400;
+  font-size: var(--d3-size);
+  line-height: var(--d3-lh);
+  letter-spacing: var(--d3-ls);
+  font-weight: 600;
 }
 
-:global(.scale-clean) .row[data-open] .question span {
-  font-weight: 600;
+/* Значок — по первой строке вопроса. */
+:global(.scale-clean) .icon {
+  margin-top: calc((var(--d3-lh) - 16px) / 2);
 }
 
 /* Цель нажатия — вся строка вместе с её полями. */
@@ -176,12 +177,11 @@
 }
 
 @media (min-width: 1200px) {
-  :global(.scale-clean) .column .row:first-child {
-    padding-top: 0;
-    border-top: 0;
+  :global(.scale-clean) .tile {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  :global(.scale-clean) .column .row:last-child {
-    padding-bottom: 0;
+  :global(.scale-clean) .row {
+    padding-block: 20px;
   }
 }
