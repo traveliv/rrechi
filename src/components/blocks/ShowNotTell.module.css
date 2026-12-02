@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-2);
+  gap: var(--tile-gap);
 }
 
 /* ---------- «Так пишут в статьях» ---------- */
@@ -14,25 +14,27 @@
   background: var(--c-tile);
 }
 
+/* Цитата — как заголовок плитки (Д3): отдельного размера и начертания у неё нет. */
 .quote {
-  margin-top: var(--sp-3);
+  margin-top: var(--sp-2);
   font-size: var(--d3-size);
   line-height: var(--d3-lh);
+  font-weight: 600;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 /* ---------- «А вопросы остаются» ---------- */
 
-/* Над меткой группы 24 / 40: на телефоне метка отделена от плитки выше. */
+/* Над меткой группы 24: промежуток сетки 16 и ещё 8 — на телефоне метка отделена от плитки выше. */
 .questions {
-  padding-top: 16px;
+  padding-top: 8px;
 }
 
 .questionGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-2);
+  gap: var(--tile-gap);
   margin-top: var(--sp-2);
 }
 
@@ -73,7 +75,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  padding: 44px 8px 20px;
+  padding: 48px 8px 20px; /* под закладкой 16 — как у плиток линий */
   border-radius: var(--tile-r);
   background-color: var(--c-ink);
   color: #fff;
@@ -91,19 +93,13 @@
   margin-top: var(--sp-2);
 }
 
-.age,
 .exampleLead {
-  margin-top: var(--sp-3);
-}
-
-.exampleNote {
-  margin-top: var(--sp-2);
+  margin-top: 8px;
 }
 
 @media (min-width: 1200px) {
   .grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 12px;
   }
 
   /* Цитата прижата к низу плитки. */

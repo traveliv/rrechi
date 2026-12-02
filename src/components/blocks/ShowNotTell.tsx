@@ -30,12 +30,13 @@ export function ShowNotTell() {
           <ul className={s.questionGrid}>
             {show.questions.map((item) => (
               <li key={item.question} className={s.question}>
-                <p className="t1">{item.question}</p>
+                {/* Вопрос — подписью, ответ — текстом: жирное только у заголовков, кнопок и ссылок. */}
+                <p className="t2 muted">{item.question}</p>
                 <p className={s.answer}>
                   <span className={s.mark}>
                     <AnswerArrow />
                   </span>
-                  <span className="t1 strong">{item.answer}</span>
+                  <span className="t1">{item.answer}</span>
                 </p>
               </li>
             ))}
@@ -46,11 +47,12 @@ export function ShowNotTell() {
           <Tab label={example.tab} />
           <VideoPreview className={s.video} title={example.game} src={example.video.src} poster={example.video.poster} />
           <div className={s.exampleText}>
-            <p className={`t2 ${s.dim}`}>{example.label}</p>
+            {/* Под видео три строки: подпись, заголовок, текст. */}
+            <p className={`t2 ${s.dim}`}>
+              {example.label} · {example.age}
+            </p>
             <h3 className={`d3 ${s.game}`}>{example.game}</h3>
-            <p className={`t2 ${s.dim} ${s.age}`}>{example.age}</p>
             <p className={`t1 ${s.exampleLead}`}>{example.text}</p>
-            <p className={`t2 ${s.dim} ${s.exampleNote}`}>{example.note}</p>
           </div>
         </div>
       </div>

@@ -37,7 +37,7 @@
 .facts {
   display: grid;
   gap: 12px;
-  margin-top: var(--sp-2);
+  margin-top: var(--tile-gap);
   padding: var(--tile-pad);
   border-radius: var(--tile-r);
   background: var(--c-tile);
@@ -49,7 +49,7 @@
 }
 
 .accent {
-  margin-top: var(--sp-2);
+  margin-top: var(--tile-gap);
   padding: var(--tile-pad);
   border-radius: var(--tile-r);
   background: var(--c-ink);
@@ -68,7 +68,7 @@
     grid-template-areas:
       'photo card'
       'photo accent';
-    gap: 12px;
+    gap: var(--tile-gap);
   }
 
   .photo {

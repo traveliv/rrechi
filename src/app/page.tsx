@@ -44,7 +44,8 @@ const jsonLd = {
  */
 export default function HomePage() {
   return (
-    <>
+    // Шкала «чище» пока включена только на главной — см. .scale-clean в globals.css.
+    <div className="scale-clean">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
       <div className="blocks">
@@ -62,6 +63,6 @@ export default function HomePage() {
         <Faq />
         <Cta />
       </div>
-    </>
+    </div>
   );
 }
