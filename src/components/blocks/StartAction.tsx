@@ -3,13 +3,12 @@ import { AGE_COMMON, SUBSCRIPTION_OPEN } from '@/content/age-common';
 import { agePathSegment } from '@/content/catalog';
 import type { AgeSlug } from '@/content/site';
 import { trackAttrs } from '@/lib/analytics';
-import { FirstCharge } from './FirstCharge';
 import { Waitlist } from './Waitlist';
 import s from './StartAction.module.css';
 
 /**
  * Действие страницы возраста: «Начать бесплатную неделю» — только здесь (opora/pravki-maketov).
- * С подписью — у первой кнопки: цена, дата первого списания и отмена.
+ * С подписью — у первой кнопки: одно предложение о цене.
  * Подписка для возраста не открыта — лист ожидания.
  */
 export function StartAction({
@@ -38,11 +37,7 @@ export function StartAction({
         {t.label}
       </ButtonLink>
       {caption ? (
-        <p className={`t2 muted ${s.caption}`}>
-          {t.caption} {t.charge.before}
-          <FirstCharge fallback={t.charge.fallback} />
-          {t.charge.after}
-        </p>
+        <p className={`t2 muted ${s.caption}`}>{t.caption}</p>
       ) : null}
     </div>
   );
