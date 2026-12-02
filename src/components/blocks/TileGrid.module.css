@@ -73,10 +73,9 @@
   flex: none;
 }
 
-/* Телефон: время своей строкой под названием, от его края. */
+/* Телефон: времени чтения нет — в плашке одна строка (владелец, 2 декабря). На компьютере оно стоит в той же строке. */
 .meta {
-  flex-basis: 100%;
-  padding-left: 28px;
+  display: none;
   font-weight: 400;
 }
 
@@ -105,8 +104,7 @@
 
 @media (min-width: 1200px) {
   .meta {
-    flex-basis: auto;
-    padding-left: 0;
+    display: inline;
   }
 
   .dot {
