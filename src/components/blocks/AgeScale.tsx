@@ -10,7 +10,9 @@ import s from './AgeScale.module.css';
 /**
  * Шкала, вариант А · возрасты (spec/03, раздел 10). Главное действие главной — выбрать возраст.
  * Шаг ведёт на страницу возраста и нажимается целиком: верх — что малыш делает,
- * низ — «Что развиваем». На компьютере шаги на линии со стрелкой, на телефоне — друг под другом.
+ * низ — «Что развиваем» и строка-ссылка «Игры для … ›». На компьютере шаги на линии со стрелкой,
+ * на телефоне — друг под другом. Владелец, 1 декабря: «переход к возрасту абсолютно неочевидный,
+ * у нас только шеврон есть»; 2 декабря: «настроим роутинг с главной на эти страницы».
  */
 export function AgeScale() {
   const { ages } = home;
@@ -27,7 +29,7 @@ export function AgeScale() {
               <Link
                 href={a.href}
                 className={s.step}
-                aria-labelledby={`age-${a.slug}`}
+                aria-labelledby={`age-${a.slug}-go`}
                 aria-describedby={`age-${a.slug}-text`}
                 {...trackAttrs('age_click', { place: 'home_scale', age: a.slug })}
               >
@@ -36,7 +38,6 @@ export function AgeScale() {
                     <span id={`age-${a.slug}`} className={s.range}>
                       <span className="d2">{a.range}</span> <span className="t1 muted">{a.unit}</span>
                     </span>
-                    <StepArrow className={s.arrow} />
                   </p>
                   <p id={`age-${a.slug}-text`} className={`t1 ${s.text}`}>
                     {step.text}
@@ -51,6 +52,10 @@ export function AgeScale() {
                       </li>
                     ))}
                   </ul>
+                  <span id={`age-${a.slug}-go`} className={s.go}>
+                    {a.games}
+                    <StepArrow className={s.arrow} />
+                  </span>
                 </div>
               </Link>
             </li>
