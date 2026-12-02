@@ -348,3 +348,8 @@ video {
 .block-action {
   margin-top: var(--sp-4);
 }
+
+/* Переход по якорю («Выбрать возраст малыша» → #ages): заголовок блока не прилипает к краю окна. */
+section[id] {
+  scroll-margin-top: var(--sp-4);
+}

@@ -20,8 +20,9 @@ export type NowItem = { line: Line; text: string; nextLabel?: string; game: Game
  * Компьютер: сверху слово специалиста, под ним две линии колонками, у каждой — её игра;
  * выбранная полоса залита цветом линии, и цвет уходит под карточку игры (стык).
  * Смена игры в два такта: 0,09 + 0,11 с (владелец, 11 ноября).
- * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео.
- * Карточка — пример (вариант Б): полное — на странице игры.
+ * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео,
+ * одной строкой «Другая игра: …» (бизнес-панель, 2 декабря: подпись читалась как название видео).
+ * Карточка — пример (вариант Б): полное — на странице игры. Метки «Пример» нет (владелец, 2 декабря).
  */
 export function NowMain({ title, quote, items }: { title: string; quote: string; items: NowItem[] }) {
   const [active, setActive] = useState(0);
@@ -77,7 +78,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                   style={{ '--c': color(i) } as CSSProperties}
                 >
                   <span className={s.colBody}>
-                    <span className={`t1 strong ${s.lineName}`}>{LINES[item.line].name}</span>
+                    <span className={`t2 muted ${s.lineName}`}>{LINES[item.line].name}</span>
                     <span className="visually-hidden">. </span>
                     <span className={`t1 ${s.lineText}`}>{item.text}</span>
                   </span>
@@ -132,9 +133,8 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                           data-now-next={(i + 1) % items.length}
                           onClick={() => setActive((i + 1) % items.length)}
                         >
-                          <span>
-                            <span className={`t1 strong ${s.nextName}`}>{quoted(other.game.name)}</span>
-                            <span className={`t2 ${s.nextSub}`}>{other.nextLabel ?? LINES[other.line].name}</span>
+                          <span className={`t1 strong ${s.nextName}`}>
+                            {t.other}: {quoted(other.game.name)}
                           </span>
                           <StepArrow className={s.nextArrow} />
                         </button>
@@ -143,7 +143,6 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
 
                     <div className={s.right}>
                       <div className={s.head}>
-                        <p className={`t2 strong ${s.pill}`}>{t.example}</p>
                         <h3 id={`${uid}-n${i}`} className={`d3 ${s.name}`}>
                           {game.name}
                         </h3>
@@ -151,7 +150,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                       </div>
 
                       <div className={s.do}>
-                        <p className={`t1 strong ${s.doTitle}`}>{AGE_COMMON.game.todo}</p>
+                        <p className={`t2 muted ${s.doTitle}`}>{AGE_COMMON.game.todo}</p>
                         <p className={`t2 muted ${s.kit}`}>
                           <OwnIcon name="box" size={20} className={s.kitIcon} />
                           <span>

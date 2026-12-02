@@ -94,13 +94,14 @@ export default async function AgePageView({ params }: Props) {
   };
 
   return (
-    <>
+    // .scale-clean — шкала «чище» (globals.css): размеры заголовков на телефоне, отступы, жирное только у заголовков, кнопок и ссылок.
+    <div className="scale-clean">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgeFirstScreen age={slug} page={page} pill={PILL[slug].replace(/~/g, ' ')} />
       <div className="blocks">
         <NowMain title={page.now.title} quote={page.now.quote} items={nowItems} />
 
-        <HiddenInGame age={slug} data={page.hidden} game={findGame(slug, page.hidden.game)} />
+        <HiddenInGame data={page.hidden} game={findGame(slug, page.hidden.game)} />
 
         <section className="wrap" aria-labelledby="days-title">
           <BlockHeader id="days-title" title={page.days.title} intro={page.days.intro} />
@@ -158,14 +159,13 @@ export default async function AgePageView({ params }: Props) {
             items={page.grow.periods.map((p) => ({
               key: p.range,
               head: <PeriodHead range={p.range} unit={p.unit} />,
-              text: p.text,
               bottom: <PeriodBottom label="Что развиваем" list={p.list} />,
             }))}
           />
           <Footnote>{page.grow.footnote}</Footnote>
         </section>
 
-        <Specialist action={<StartAction age={slug} place="age_specialist" />} />
+        <Specialist />
 
         <Faq
           id="age-faq-title"
@@ -192,6 +192,6 @@ export default async function AgePageView({ params }: Props) {
           action={<StartAction age={slug} place="age_cta" tone="light" />}
         />
       </div>
-    </>
+    </div>
   );
 }

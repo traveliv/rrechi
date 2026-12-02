@@ -6,7 +6,7 @@ import { VideoPreview } from './VideoPreview';
 import s from './ShowNotTell.module.css';
 
 /**
- * «Не совет, а показ» — блок-исключение главной (opora/uroki-maketov, «Главная»):
+ * «Не советуем, а показываем» — блок-исключение главной (opora/uroki-maketov, «Главная»):
  * общий совет из статей → вопросы, которые остаются, → тёмная плитка с примером игры.
  */
 export function ShowNotTell() {

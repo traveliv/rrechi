@@ -6,12 +6,17 @@
  * и на другой ширине экрана рвали строки в случайных местах.
  *
  * Правило — строка не кончается на:
- *   1) короткое слово: предлог, союз, частица, местоимение до двух букв («в», «и», «не», «он»)
+ *   1) короткое слово: предлог, союз или частица до двух букв («в», «и», «не»)
  *      и трёхбуквенный предлог («для», «при», «под», «над», «без», «про»);
  *   2) число, за которым идёт слово или знак («7 месяцев», «2 года», «690 ₽»);
  * и не начинается с:
  *   3) тире;
  *   4) частицы «ли», «же», «бы».
+ * Ещё два случая:
+ *   5) два слова в кавычках не рвутся: «что делает?»;
+ *   6) короткое последнее слово (до шести букв) не остаётся одно на строке: «…два-три слова»;
+ *   7) слово до двух букв в начале предложения держится за следующее: «…вдвоём. Мы не обещаем»;
+ *   8) фраза в кавычках до трёх слов и 20 знаков не рвётся: «Положи мишку спать».
  * Всё остальное переносит браузер: `text-wrap: pretty` у текста и `balance` у заголовков (globals.css).
  *
  * «~» остаётся для редких случаев, которых правило не знает: «Имя~Фамилия».
@@ -22,29 +27,46 @@ const NBSP = ' ';
 const RAW_KEYS = /^(href|src|id|slug|line|place|range)$/;
 
 const LETTERS = 'А-Яа-яЁёA-Za-z';
-const SHORT_WORD = new RegExp(`^[${LETTERS}]{1,2}$`);
+/** Предлоги, союзы и частицы до двух букв. Местоимения («мы», «вы», «он») сюда не входят: с ними цепочки выходили слишком длинными. */
+const SHORT_WORD = /^(в|во|к|ко|с|со|у|о|об|от|до|из|за|на|по|и|а|но|да|не|ни|то|ну|уж)$/i;
 const PREPOSITION_3 = /^(для|при|под|над|без|про)$/i;
 const PARTICLE = /^(ли|же|бы)(?=$|[.,;:!?»)…])/i;
 const DASH = /^[—–]/;
 const OPENING = /^[«„"(]+/;
 
 /** Нужен ли неразрывный пробел между соседними словами. */
-function glue(prev: string, next: string): boolean {
+function glue(prev: string, next: string, before = ''): boolean {
   if (!prev || !next) return false;
+  // слово до двух букв в начале предложения
+  if (/[.!?…]["»]?$/.test(before) && new RegExp(`^[${LETTERS}]{1,2}$`).test(prev)) return true;
   if (DASH.test(next) || PARTICLE.test(next)) return true;
   // Слово перед пробелом — без открывающих кавычек и скобок, после последней ручной склейки.
   const word = (prev.split(NBSP).pop() ?? '').replace(OPENING, '');
   if (PARTICLE.test(word)) return false;
   if (SHORT_WORD.test(word) || PREPOSITION_3.test(word)) return true;
   if (/\d$/.test(word) && new RegExp(`^[${LETTERS}₽%]`).test(next)) return true;
+  // два слова в кавычках
+  if (/^[«„]/.test(prev) && !/»/.test(prev) && /»[.,;:!?…]*$/.test(next)) return true;
   return false;
 }
 
+/** Короткое последнее слово держится за предыдущее — если в тексте хотя бы три слова. */
+function shortTail(words: string[], i: number): boolean {
+  if (i !== words.length - 1 || words.length < 3) return false;
+  const tail = words[i].replace(new RegExp(`[^${LETTERS}]`, 'g'), '');
+  return tail.length > 0 && tail.length <= 6 && !words[i].includes(NBSP);
+}
+
+/** Короткая фраза в кавычках (до трёх слов) — одна строка. Длинную держать нельзя: в узкой колонке она рвёт край. */
+function gluePhrases(text: string): string {
+  return text.replace(/«[^«»]{1,20}»/g, (m) => (m.split(' ').length <= 3 ? m.replace(/ /g, NBSP) : m));
+}
+
 export function typo(text: string): string {
-  const words = text.replace(/~/g, NBSP).split(' ');
+  const words = gluePhrases(text.replace(/~/g, NBSP)).split(' ');
   let out = words[0] ?? '';
   for (let i = 1; i < words.length; i++) {
-    out += (glue(words[i - 1], words[i]) ? NBSP : ' ') + words[i];
+    out += (glue(words[i - 1], words[i], words[i - 2] ?? '') || shortTail(words, i) ? NBSP : ' ') + words[i];
   }
   return out;
 }

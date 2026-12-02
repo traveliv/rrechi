@@ -1,11 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
 import s from './Scale.module.css';
 
-export type ScaleItem = { key: string; head: ReactNode; text: string; bottom: ReactNode };
+export type ScaleItem = { key: string; head: ReactNode; text?: string; bottom: ReactNode };
 
 /**
  * «Шкала» (spec/03, раздел 10), шаги без ссылок.
- * Б — периоды: сверху маркер периода (Д2) и что меняется, снизу «Что развиваем»; линия с точками и стрелкой.
+ * Б — периоды: сверху маркер периода (Д2), снизу «Что развиваем»; линия с точками и стрелкой.
+ *     Строки «что малыш делает» нет (бизнес-панель, 2 декабря): мама сверяла по ней малыша, как по норме.
  * В — шаги «Сегодня → Всю неделю → Восьмой день»: без номеров, тихая линия, на краях уходит в прозрачность.
  * Компьютер — колонки равной высоты; телефон — список, низ шага в лавандовой плашке.
  */
@@ -16,7 +17,7 @@ export function Scale({ items, variant }: { items: ScaleItem[]; variant: 'period
         <li key={item.key} className={s.col}>
           <div className={s.top}>
             {item.head}
-            <p className={`t1 ${s.text}`}>{item.text}</p>
+            {item.text ? <p className={`t1 ${s.text}`}>{item.text}</p> : null}
           </div>
           <div className={s.bottom}>{item.bottom}</div>
         </li>
@@ -44,7 +45,7 @@ export function StepHead({ title }: { title: string }) {
 export function PeriodBottom({ label, list }: { label: string; list: string[] }) {
   return (
     <>
-      <p className="t1 strong">{label}</p>
+      <p className="t2 muted">{label}</p>
       <ul className={s.list}>
         {list.map((li) => (
           <li key={li} className="t1">
