@@ -1,21 +1,20 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { MoreLink } from '@/components/ui/MoreLink';
-import { track, trackAttrs } from '@/lib/analytics';
+import { track } from '@/lib/analytics';
 import s from './FaqAccordion.module.css';
 
 type Item = {
   question: string;
   answer: string;
-  /** Фраза малышу в плашке — ответ кончается ею или ссылкой на игры возраста (opora/15). */
+  /** Фраза малышу в плашке — ею кончается ответ на странице возраста (opora/15). */
   phrase?: string;
-  link?: { label: string; href: string; age: string };
 };
 
 /**
  * Компонент «Вопросы» (spec/03, раздел 10). Открыт один вопрос за раз, первый — открыт.
  * Ответы лежат в HTML сразу (для поиска), закрытые просто свёрнуты.
+ * В ответе нет ссылок (владелец, 2 декабря: «в ответе не может быть ссылок никаких»).
  * Раскрытие 300 мс, плюс поворачивается в «×» за то же время (spec/03, раздел 12).
  * Компьютер — две колонки, каждая раскрывается сама по себе; телефон — одна.
  */
@@ -60,15 +59,6 @@ export function FaqAccordion({ items, place = 'home_faq' }: { items: Item[]; pla
                     <div className={s.answerBody}>
                       <p className="t1">{item.answer}</p>
                       {item.phrase ? <p className={`t1 strong ${s.phrase}`}>{item.phrase}</p> : null}
-                      {item.link ? (
-                        <MoreLink
-                          className={s.link}
-                          href={item.link.href}
-                          {...trackAttrs('age_click', { place, age: item.link.age })}
-                        >
-                          {item.link.label}
-                        </MoreLink>
-                      ) : null}
                     </div>
                   </div>
                 </div>

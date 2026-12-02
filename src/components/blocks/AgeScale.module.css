@@ -93,6 +93,17 @@
   background: currentColor;
 }
 
+/* Компьютер: колонка шкалы узкая — тире и просвет короче, чтобы пункт реже уходил на вторую строку. */
+@media (min-width: 1200px) {
+  .list li {
+    padding-left: 1.6em;
+  }
+
+  .list li::before {
+    width: 1em;
+  }
+}
+
 /* ---------- Компьютер: шаги на линии ---------- */
 
 @media (min-width: 1200px) {

@@ -95,10 +95,6 @@
   max-width: 70ch; /* строка ответа — до ~70 знаков */
 }
 
-.link {
-  margin-top: var(--sp-3);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .answer,
   .row[data-open] .answer,

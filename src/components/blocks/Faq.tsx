@@ -2,33 +2,24 @@ import Link from 'next/link';
 import { BlockHeader } from '@/components/ui/BlockHeader';
 import { MoreLink } from '@/components/ui/MoreLink';
 import { home } from '@/content/home';
-import { age, type AgeSlug } from '@/content/site';
 import { FaqAccordion } from './FaqAccordion';
 import s from './Faq.module.css';
 
 export type FaqData = {
   title: string;
-  /** Подпись «Отвечает [Имя Фамилия], специалист…» с именем-ссылкой. */
+  /** Подпись «Отвечает Имя Фамилия» с именем-ссылкой. */
   answeredBy?: boolean;
-  items: { question: string; answer: string; phrase?: string; age?: AgeSlug }[];
+  items: { question: string; answer: string; phrase?: string }[];
   /** Ссылка «Все вопросы родителей» под блоком. */
   all?: boolean;
 };
 
 const HOME_FAQ: FaqData = { title: home.faq.title, answeredBy: true, items: home.faq.items, all: true };
 
-/** Компонент «Вопросы»: на главной — «Что чаще всего спрашивают родители», на странице возраста — свои вопросы. */
+/** Компонент «Вопросы»: на главной — «Вопросы родителей», на странице возраста — свои вопросы. */
 export function Faq({ data = HOME_FAQ, place = 'home_faq', id = 'faq-title' }: { data?: FaqData; place?: string; id?: string }) {
   const { answeredBy, all } = home.faq;
-  const items = data.items.map((item) => {
-    const a = item.age ? age(item.age) : null;
-    return {
-      question: item.question,
-      answer: item.answer,
-      phrase: item.phrase,
-      link: a ? { label: a.games, href: a.href, age: a.slug } : undefined,
-    };
-  });
+  const items = data.items;
 
   return (
     <section className="wrap" aria-labelledby={id}>

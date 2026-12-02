@@ -30,10 +30,10 @@ export type AgeSlug = '0-6' | '6-12' | '1-2' | '2-3';
 
 /** Четыре страницы возраста (opora/05, раздел 4). */
 export const AGES = typoDeep([
-  { slug: '0-6', range: '0–6', unit: 'месяцев', label: '0–6 месяцев', games: 'Игры для~0–6~месяцев', href: '/igry/0-6-mesyatsev' },
-  { slug: '6-12', range: '6–12', unit: 'месяцев', label: '6–12 месяцев', games: 'Игры для~6–12~месяцев', href: '/igry/6-12-mesyatsev' },
-  { slug: '1-2', range: '1–2', unit: 'года', label: '1–2 года', games: 'Игры для~1–2~лет', href: '/igry/1-2-goda' },
-  { slug: '2-3', range: '2–3', unit: 'года', label: '2–3 года', games: 'Игры для~2–3~лет', href: '/igry/2-3-goda' },
+  { slug: '0-6', range: '0–6', unit: 'месяцев', label: '0–6 месяцев', games: 'Игры для 0–6 месяцев', href: '/igry/0-6-mesyatsev' },
+  { slug: '6-12', range: '6–12', unit: 'месяцев', label: '6–12 месяцев', games: 'Игры для 6–12 месяцев', href: '/igry/6-12-mesyatsev' },
+  { slug: '1-2', range: '1–2', unit: 'года', label: '1–2 года', games: 'Игры для 1–2 лет', href: '/igry/1-2-goda' },
+  { slug: '2-3', range: '2–3', unit: 'года', label: '2–3 года', games: 'Игры для 2–3 лет', href: '/igry/2-3-goda' },
 ] as const satisfies readonly { slug: AgeSlug; range: string; unit: string; label: string; games: string; href: string }[]);
 
 export function age(slug: AgeSlug) {
@@ -59,7 +59,7 @@ export type NavItem = { id: string; label: string; groups: NavLink[][] };
 export const NAV: NavItem[] = typoDeep([
   {
     id: 'games',
-    label: 'Игры по~возрасту',
+    label: 'Игры по возрасту',
     groups: [AGES.map((a) => ({ label: a.label, href: a.href, age: a.slug }))],
   },
   {
@@ -69,11 +69,11 @@ export const NAV: NavItem[] = typoDeep([
     groups: [
       [{ label: 'Вопросы родителей', href: ROUTES.questions }],
       [
-        { label: 'Речь в~1~год', href: '/rech-v-1-god' },
-        { label: 'Речь в~1,5~года', href: '/rech-v-1-5-goda' },
-        { label: 'Речь в~2~года', href: '/rech-v-2-goda' },
-        { label: 'Речь в~2,5~года', href: '/rech-v-2-5-goda' },
-        { label: 'Речь в~3~года', href: '/rech-v-3-goda' },
+        { label: 'Речь в 1 год', href: '/rech-v-1-god' },
+        { label: 'Речь в 1,5 года', href: '/rech-v-1-5-goda' },
+        { label: 'Речь в 2 года', href: '/rech-v-2-goda' },
+        { label: 'Речь в 2,5 года', href: '/rech-v-2-5-goda' },
+        { label: 'Речь в 3 года', href: '/rech-v-3-goda' },
       ],
       [
         { label: 'Заметки', href: ROUTES.notes },
@@ -86,7 +86,7 @@ export const NAV: NavItem[] = typoDeep([
     label: 'Специалист',
     groups: [
       [
-        { label: 'О~специалисте', href: ROUTES.specialist },
+        { label: 'О специалисте', href: ROUTES.specialist },
         { label: 'Консультация', href: ROUTES.consultation },
       ],
     ],
@@ -100,7 +100,7 @@ export const MINE = { label: 'Моё', href: ROUTES.mine };
 /** Подвал — карта сайта; данные продавца отдельной строкой (spec/03, раздел 12). */
 export const FOOTER = typoDeep({
   columns: [
-    { title: 'Игры по~возрасту', links: AGES.map((a) => ({ label: a.label, href: a.href, age: a.slug })) },
+    { title: 'Игры по возрасту', links: AGES.map((a) => ({ label: a.label, href: a.href, age: a.slug })) },
     {
       title: 'Как растёт речь',
       links: [
@@ -112,7 +112,7 @@ export const FOOTER = typoDeep({
     {
       title: 'Специалист',
       links: [
-        { label: 'О~специалисте', href: ROUTES.specialist },
+        { label: 'О специалисте', href: ROUTES.specialist },
         { label: 'Консультация', href: ROUTES.consultation },
       ],
     },
@@ -121,7 +121,7 @@ export const FOOTER = typoDeep({
       links: [
         { label: 'Оферта', href: ROUTES.offer },
         { label: 'Политика обработки данных', href: ROUTES.privacy },
-        { label: 'Согласие на~обработку данных', href: ROUTES.consent },
+        { label: 'Согласие на обработку данных', href: ROUTES.consent },
         { label: 'Отмена подписки', href: ROUTES.cancel },
       ],
     },
@@ -129,10 +129,10 @@ export const FOOTER = typoDeep({
       title: 'Связь',
       links: [
         { label: 'почта', href: 'mailto:почта' },
-        { label: 'Канал в~Телеграме', href: 'https://t.me/канал' },
+        { label: 'Канал в Телеграме', href: 'https://t.me/канал' },
       ],
     },
   ] as { title: string; links: NavLink[] }[],
-  disclaimer: 'Сервис не~оказывает медицинских услуг',
+  disclaimer: 'Сервис не оказывает медицинских услуг',
   seller: 'Фамилия Имя Отчество · самозанятый · ИНН номер',
 });
