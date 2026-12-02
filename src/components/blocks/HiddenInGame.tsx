@@ -3,17 +3,16 @@ import { BlockHeader } from '@/components/ui/BlockHeader';
 import type { AgePage } from '@/content/ages/types';
 import { AGE_COMMON } from '@/content/age-common';
 import type { Game } from '@/content/games-types';
-import { LINES, type AgeSlug } from '@/content/site';
+import { LINES } from '@/content/site';
 import { quoted } from '@/lib/rich';
-import { StartAction } from './StartAction';
 import s from './HiddenInGame.module.css';
 
 /**
  * «Что прячется за игрой» (spec/03, раздел 10; принят 23 ноября): игра — что она закладывает
- * по линиям — что из этого вырастет — итог. Игра — пример без ссылки. Под блоком — кнопка.
+ * по линиям — что из этого вырастет — итог. Игра — пример без ссылки. Кнопки под блоком нет (бизнес-панель, 2 декабря).
  * Компьютер: четыре колонки с подписями сверху; телефон — подписи над каждой частью.
  */
-export function HiddenInGame({ age, data, game }: { age: AgeSlug; data: AgePage['hidden']; game: Game }) {
+export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Game }) {
   const t = AGE_COMMON.hidden;
 
   return (
@@ -51,9 +50,6 @@ export function HiddenInGame({ age, data, game }: { age: AgeSlug; data: AgePage[
           <p className="d3">{data.result.title}</p>
           <p className={`t1 ${s.resultText}`}>{data.result.text}</p>
         </div>
-      </div>
-      <div className={s.action}>
-        <StartAction age={age} place="age_hidden" />
       </div>
     </section>
   );

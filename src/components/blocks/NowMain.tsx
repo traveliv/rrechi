@@ -20,7 +20,8 @@ export type NowItem = { line: Line; text: string; nextLabel?: string; game: Game
  * Компьютер: сверху слово специалиста, под ним две линии колонками, у каждой — её игра;
  * выбранная полоса залита цветом линии, и цвет уходит под карточку игры (стык).
  * Смена игры в два такта: 0,09 + 0,11 с (владелец, 11 ноября).
- * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео.
+ * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео,
+ * одной строкой «Другая игра: …» (бизнес-панель, 2 декабря: подпись читалась как название видео).
  * Карточка — пример (вариант Б): полное — на странице игры. Метки «Пример» нет (владелец, 2 декабря).
  */
 export function NowMain({ title, quote, items }: { title: string; quote: string; items: NowItem[] }) {
@@ -132,9 +133,8 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                           data-now-next={(i + 1) % items.length}
                           onClick={() => setActive((i + 1) % items.length)}
                         >
-                          <span>
-                            <span className={`t1 strong ${s.nextName}`}>{quoted(other.game.name)}</span>
-                            <span className={`t2 ${s.nextSub}`}>{other.nextLabel ?? LINES[other.line].name}</span>
+                          <span className={`t1 strong ${s.nextName}`}>
+                            {t.other}: {quoted(other.game.name)}
                           </span>
                           <StepArrow className={s.nextArrow} />
                         </button>

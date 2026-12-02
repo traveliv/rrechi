@@ -66,9 +66,6 @@
   margin-top: var(--sp-2);
 }
 
-.action {
-  margin-top: var(--sp-4);
-}
 
 @media (min-width: 1200px) {
   .grid {
