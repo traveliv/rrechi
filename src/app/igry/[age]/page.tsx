@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: page.meta.title,
       description: page.meta.description,
     },
-    // Пока в тексте есть [скобки], страница закрыта от поиска (opora/08, раздел 1).
+    // Пока сайт — черновик, страница закрыта от поиска (opora/08, раздел 1).
     robots: isAgePageDraft(a.slug) ? { index: false, follow: true } : undefined,
   };
 }

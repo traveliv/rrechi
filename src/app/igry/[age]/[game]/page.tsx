@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: gameHref(game) },
     openGraph: { type: 'article', locale: 'ru_RU', url: gameHref(game), title, description },
-    // Пока в тексте есть [скобки] или нет слов специалиста, страница закрыта от поиска (opora/08, раздел 1).
+    // Пока сайт — черновик или у игры нет слов специалиста, страница закрыта от поиска (opora/08, раздел 1).
     robots: draft ? { index: false, follow: true } : undefined,
   };
 }

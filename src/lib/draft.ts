@@ -1,19 +1,9 @@
 /**
- * Черновые места — текст в [квадратных скобках]: его ещё должен дать специалист или владелец.
- * Правило opora/08, раздел 1: пока в тексте страницы есть [скобки], страница закрыта от поиска.
+ * Сайт — черновик: тексты временные, имени, фото и слов специалиста ещё нет.
+ * Пока здесь true, все страницы закрыты от поиска (noindex) и не стоят в карте сайта (opora/08, раздел 1).
+ *
+ * Раньше черновые места помечались [скобками], и страница закрывалась сама, пока они были в тексте.
+ * 2 декабря владелец попросила убрать скобки: тексты всё равно будут меняться. Поэтому закрытие — одно на весь сайт.
+ * Перед запуском: проверить тексты и поставить false.
  */
-const DRAFT_MARK = /\[[^\]\n]+\]/;
-
-/** Пути ко всем строкам со [скобками] — чтобы видеть, что осталось дописать. */
-export function findDraftMarks(value: unknown, path = ''): string[] {
-  if (typeof value === 'string') return DRAFT_MARK.test(value) ? [path || '(текст)'] : [];
-  if (Array.isArray(value)) return value.flatMap((item, i) => findDraftMarks(item, `${path}[${i}]`));
-  if (value && typeof value === 'object') {
-    return Object.entries(value).flatMap(([k, v]) => findDraftMarks(v, path ? `${path}.${k}` : k));
-  }
-  return [];
-}
-
-export function hasDraftMarks(...values: unknown[]): boolean {
-  return values.some((v) => findDraftMarks(v).length > 0);
-}
+export const SITE_IS_DRAFT = true;

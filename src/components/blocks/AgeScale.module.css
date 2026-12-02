@@ -76,21 +76,17 @@
   margin-top: var(--sp-2);
 }
 
-/* Список с маркерами: точка 5. */
+/* Список с маркерами: длинное тире (владелец, 2 декабря — вместо точки). */
 .list li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 1.25em;
 }
 
 .list li::before {
-  content: '';
+  content: '—';
   position: absolute;
-  top: 9px;
+  top: 0;
   left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
 }
 
 /* ---------- Компьютер: шаги на линии ---------- */
@@ -201,9 +197,6 @@
       no-repeat center / 20px 20px;
   }
 
-  .list li::before {
-    top: 11px;
-  }
 }
 
 /* Наведение — только мышью: шаг подсвечивается целиком, сверху и снизу. */

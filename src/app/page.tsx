@@ -8,12 +8,9 @@ import { Specialist } from '@/components/blocks/Specialist';
 import { TileGrid } from '@/components/blocks/TileGrid';
 import { BlockHeader } from '@/components/ui/BlockHeader';
 import { home } from '@/content/home';
-import { BRAND, FOOTER, NAV } from '@/content/site';
-import { hasDraftMarks } from '@/lib/draft';
+import { BRAND } from '@/content/site';
+import { SITE_IS_DRAFT } from '@/lib/draft';
 import { SITE_URL } from '@/lib/site-url';
-
-/** Пока в тексте главной или шапки и подвала есть [скобки], страница закрыта от поиска (opora/08). */
-const isDraft = hasDraftMarks(home, NAV, FOOTER);
 
 export const metadata: Metadata = {
   title: { absolute: `${home.meta.title} · ${BRAND}` },
@@ -27,7 +24,8 @@ export const metadata: Metadata = {
     title: home.meta.title,
     description: home.meta.description,
   },
-  robots: isDraft ? { index: false, follow: true } : undefined,
+  // Пока сайт — черновик, страница закрыта от поиска (opora/08).
+  robots: SITE_IS_DRAFT ? { index: false, follow: true } : undefined,
 };
 
 const jsonLd = {

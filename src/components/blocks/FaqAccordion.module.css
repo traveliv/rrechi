@@ -137,3 +137,51 @@
   border-radius: 16px;
   background: var(--c-bg);
 }
+
+/*
+ * Шкала «чище» (пока только главная — см. .scale-clean в globals.css).
+ * Вопросы — строками с линиями между ними, обычным начертанием; жирным — только открытый вопрос.
+ * Так вопрос видно отдельно от ответа, а шесть жирных строк подряд не сливаются.
+ */
+:global(.scale-clean) .tile,
+:global(.scale-clean) .column {
+  row-gap: 0;
+}
+
+:global(.scale-clean) .row {
+  padding-block: 16px;
+  border-top: 1px solid var(--c-divider);
+}
+
+:global(.scale-clean) .column:first-child .row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+:global(.scale-clean) .column:last-child .row:last-child {
+  padding-bottom: 0;
+}
+
+:global(.scale-clean) .question span {
+  font-weight: 400;
+}
+
+:global(.scale-clean) .row[data-open] .question span {
+  font-weight: 600;
+}
+
+/* Цель нажатия — вся строка вместе с её полями. */
+:global(.scale-clean) .question::after {
+  inset: -16px 0 -8px;
+}
+
+@media (min-width: 1200px) {
+  :global(.scale-clean) .column .row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  :global(.scale-clean) .column .row:last-child {
+    padding-bottom: 0;
+  }
+}
