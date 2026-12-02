@@ -77,7 +77,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                   style={{ '--c': color(i) } as CSSProperties}
                 >
                   <span className={s.colBody}>
-                    <span className={`t1 strong ${s.lineName}`}>{LINES[item.line].name}</span>
+                    <span className={`t2 muted ${s.lineName}`}>{LINES[item.line].name}</span>
                     <span className="visually-hidden">. </span>
                     <span className={`t1 ${s.lineText}`}>{item.text}</span>
                   </span>
@@ -143,7 +143,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
 
                     <div className={s.right}>
                       <div className={s.head}>
-                        <p className={`t2 strong ${s.pill}`}>{t.example}</p>
+                        <p className={`t2 ${s.pill}`}>{t.example}</p>
                         <h3 id={`${uid}-n${i}`} className={`d3 ${s.name}`}>
                           {game.name}
                         </h3>
@@ -151,7 +151,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                       </div>
 
                       <div className={s.do}>
-                        <p className={`t1 strong ${s.doTitle}`}>{AGE_COMMON.game.todo}</p>
+                        <p className={`t2 muted ${s.doTitle}`}>{AGE_COMMON.game.todo}</p>
                         <p className={`t2 muted ${s.kit}`}>
                           <OwnIcon name="box" size={20} className={s.kitIcon} />
                           <span>

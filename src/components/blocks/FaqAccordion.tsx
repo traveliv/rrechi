@@ -58,7 +58,7 @@ export function FaqAccordion({ items, place = 'home_faq' }: { items: Item[]; pla
                   <div className={s.answerClip}>
                     <div className={s.answerBody}>
                       <p className="t1">{item.answer}</p>
-                      {item.phrase ? <p className={`t1 strong ${s.phrase}`}>{item.phrase}</p> : null}
+                      {item.phrase ? <p className={`t1 ${s.phrase}`}>{item.phrase}</p> : null}
                     </div>
                   </div>
                 </div>

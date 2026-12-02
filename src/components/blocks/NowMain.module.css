@@ -86,7 +86,7 @@
 .card {
   position: relative;
   z-index: 3;
-  margin-top: var(--sp-2);
+  margin-top: var(--tile-gap);
   overflow: hidden;
   border-radius: var(--tile-r);
   background: var(--c-tile);
@@ -132,7 +132,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: calc(var(--tab-h) + 12px) 20px 20px;
+  padding: calc(var(--tab-h) + 16px) 20px 20px;
 }
 
 .name {
@@ -141,7 +141,7 @@
 
 .pill {
   order: 2;
-  margin-top: 4px;
+  margin-top: 8px;
   padding: 2px 10px;
   border-radius: 8px;
   background: var(--c-bg);
@@ -208,7 +208,7 @@
 }
 
 .kit b {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--c-ink);
 }
 
@@ -237,8 +237,9 @@
   border-top: 1px solid var(--c-divider);
 }
 
+/* Выделения в шагах — обычным начертанием: жирное на странице только у заголовков, кнопок и ссылок. */
 .steps b {
-  font-weight: 600;
+  font-weight: 400;
 }
 
 /* Номер шага — квадрат 28, скругление 8: на телефоне лавандовый (шаги на белом). */
@@ -298,9 +299,9 @@
     display: block;
     position: absolute;
     z-index: 2;
-    bottom: -44px;
+    bottom: calc(-32px - var(--tile-gap));
     width: 50%;
-    height: 45px;
+    height: calc(33px + var(--tile-gap));
     background: var(--c);
     opacity: 0;
     transition: opacity 0.09s ease-in 0s;
@@ -437,7 +438,7 @@
   }
 
   .card {
-    margin-top: 12px;
+    margin-top: var(--tile-gap);
     padding: 32px;
     overflow: visible;
     --play: 72px;
@@ -477,7 +478,7 @@
   }
 
   .name {
-    margin-top: 4px;
+    margin-top: 12px;
   }
 
   .lead {

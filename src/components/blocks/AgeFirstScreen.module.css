@@ -1,8 +1,8 @@
 .hero {
-  padding-block: var(--hero-pad);
+  padding-block: var(--hero-pad-top) var(--hero-pad-bottom);
 }
 
-/* Метка возраста: белая пилюля 44 / 48, Т1 600. */
+/* Метка возраста: белая пилюля 44 / 48, Т1. */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -15,33 +15,13 @@
   line-height: var(--t1-lh);
 }
 
-/* Двухцветная точка медленно поворачивается: две линии возраста. */
+/* Двухцветная точка — две линии возраста. Не движется. */
 .dot {
   flex: none;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dot {
-    animation: turn 8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
-  }
-}
-
-@keyframes turn {
-  0%,
-  36% {
-    rotate: 0deg;
-  }
-  50%,
-  86% {
-    rotate: 180deg;
-  }
-  100% {
-    rotate: 360deg;
-  }
 }
 
 .title {

@@ -44,7 +44,7 @@ export function StepHead({ title }: { title: string }) {
 export function PeriodBottom({ label, list }: { label: string; list: string[] }) {
   return (
     <>
-      <p className="t1 strong">{label}</p>
+      <p className="t2 muted">{label}</p>
       <ul className={s.list}>
         {list.map((li) => (
           <li key={li} className="t1">

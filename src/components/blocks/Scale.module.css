@@ -7,13 +7,28 @@
   background: var(--c-tile);
 }
 
+/* Телефон: между шагами разделитель, 24 до и 24 после — как в шкале возрастов на главной. */
+.col {
+  position: relative;
+}
+
 .col + .col {
   margin-top: 24px;
 }
 
+.col + .col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--c-divider);
+}
+
 .top {
   position: relative;
-  padding: 20px 20px 12px;
+  padding: 20px 20px 16px; /* текст → плашка 16 */
 }
 
 .col + .col .top {
@@ -32,11 +47,7 @@
 }
 
 .text {
-  margin-top: 12px;
-}
-
-.steps .text {
-  margin-top: 8px;
+  margin-top: var(--sp-2);
 }
 
 .bottom {
@@ -49,8 +60,8 @@
 
 .list {
   display: grid;
-  gap: 12px;
-  margin-top: 12px;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
 }
 
 /* Список с маркерами: длинное тире и просвет после него — как строка-пример владельца (2 декабря). */
@@ -100,6 +111,9 @@
   .col + .col {
     margin-top: 0;
   }
+  .col + .col::before {
+    content: none;
+  }
 
   .top,
   .col + .col .top {
@@ -116,24 +130,11 @@
     background: var(--c-divider);
   }
 
-  .text {
-    margin-top: 16px;
-  }
-
-  .steps .text {
-    margin-top: 12px;
-  }
-
   .bottom {
     margin: 0;
     padding: 40px 32px 32px;
     border-radius: 0;
     background: var(--c-fill);
-  }
-
-  .list {
-    gap: 16px;
-    margin-top: 16px;
   }
 
   /* Б: линия времени 2 px, точка в начале каждого периода, стрелка в конце. */

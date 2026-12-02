@@ -12,6 +12,9 @@
  * и не начинается с:
  *   3) тире;
  *   4) частицы «ли», «же», «бы».
+ * Ещё два случая:
+ *   5) два слова в кавычках не рвутся: «что делает?»;
+ *   6) короткое последнее слово (до пяти букв) не остаётся одно на строке: «…два-три слова».
  * Всё остальное переносит браузер: `text-wrap: pretty` у текста и `balance` у заголовков (globals.css).
  *
  * «~» остаётся для редких случаев, которых правило не знает: «Имя~Фамилия».
@@ -37,14 +40,23 @@ function glue(prev: string, next: string): boolean {
   if (PARTICLE.test(word)) return false;
   if (SHORT_WORD.test(word) || PREPOSITION_3.test(word)) return true;
   if (/\d$/.test(word) && new RegExp(`^[${LETTERS}₽%]`).test(next)) return true;
+  // два слова в кавычках
+  if (/^[«„]/.test(prev) && !/»/.test(prev) && /»[.,;:!?…]*$/.test(next)) return true;
   return false;
+}
+
+/** Короткое последнее слово держится за предыдущее — если в тексте хотя бы четыре слова. */
+function shortTail(words: string[], i: number): boolean {
+  if (i !== words.length - 1 || words.length < 4) return false;
+  const tail = words[i].replace(new RegExp(`[^${LETTERS}]`, 'g'), '');
+  return tail.length > 0 && tail.length <= 5 && !words[i].includes(NBSP);
 }
 
 export function typo(text: string): string {
   const words = text.replace(/~/g, NBSP).split(' ');
   let out = words[0] ?? '';
   for (let i = 1; i < words.length; i++) {
-    out += (glue(words[i - 1], words[i]) ? NBSP : ' ') + words[i];
+    out += (glue(words[i - 1], words[i]) || shortTail(words, i) ? NBSP : ' ') + words[i];
   }
   return out;
 }
