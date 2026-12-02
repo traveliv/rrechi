@@ -22,14 +22,14 @@ export type TileItem = {
   text: string;
   /** Закладка линии — только когда рядом стоят разные линии. */
   line?: Line;
-  /** Плашка внизу плитки: фраза Т1 600 или плашка-ссылка. Прижата к низу. */
+  /** Плашка внизу плитки: фраза Т1 (600, в шкале «чище» — 400) или плашка-ссылка. Прижата к низу. */
   plaque?: string | PlaqueLink;
 };
 
 /**
  * Сетка плиток (spec/03, раздел 10): несколько равноправных вещей рядом.
  * Плитка: закладка → заголовок Д3 в одну строку → текст → плашка внизу.
- * Все плитки сетки одной высоты — по самой высокой, и на компьютере, и на телефоне.
+ * Плитки одного ряда — одной высоты. В шкале «чище» (globals.css) на телефоне плитки идут по своему тексту.
  */
 export function TileGrid({ items, columns }: { items: TileItem[]; columns: 2 | 3 | 4 }) {
   return (
@@ -46,7 +46,7 @@ export function TileGrid({ items, columns }: { items: TileItem[]; columns: 2 | 3
             {line ? <Tab label={line.name} /> : null}
             <h3 className="d3">{item.title}</h3>
             <p className={`t1 ${s.text}`}>{item.text}</p>
-            {typeof plaque === 'string' ? <p className={`t1 strong ${s.plaque}`}>{plaque}</p> : null}
+            {typeof plaque === 'string' ? <p className={`t1 ${s.plaque} ${s.plaqueText}`}>{plaque}</p> : null}
             {plaque && typeof plaque === 'object' ? (
               <Link className={`${s.plaque} ${s.plaqueLink}`} href={plaque.href} {...plaque.track}>
                 <span className={s.plaqueMain}>

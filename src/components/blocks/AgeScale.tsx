@@ -43,7 +43,7 @@ export function AgeScale() {
                   </p>
                 </div>
                 <div className={s.bottom}>
-                  <p className="t1 strong">{ages.developsLabel}</p>
+                  <p className="t2 muted">{ages.developsLabel}</p>
                   <ul className={s.list}>
                     {step.develops.map((item) => (
                       <li key={item} className="t1">

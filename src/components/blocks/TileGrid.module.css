@@ -1,8 +1,8 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: 1fr; /* ряд одной высоты — по самой высокой плитке */
-  gap: var(--sp-2);
+  grid-auto-rows: var(--tile-rows); /* ряд одной высоты — по самой высокой плитке */
+  gap: var(--tile-gap);
 }
 
 .tile {
@@ -22,7 +22,7 @@
   margin-top: var(--sp-2);
 }
 
-/* Плашка прижата к низу; от текста — не меньше 12 / 16. */
+/* Плашка прижата к низу; от текста — не меньше 12 / 16 (в шкале «чище» — 16 / 24). */
 .plaque {
   margin-top: auto;
   padding: var(--plaque-pad);
@@ -30,8 +30,12 @@
   background: var(--c-bg);
 }
 
+.plaqueText {
+  font-weight: var(--plaque-weight);
+}
+
 .text:has(+ .plaque) {
-  margin-bottom: var(--sp-3);
+  margin-bottom: var(--text-to-plaque);
 }
 
 @media (min-width: 1200px) {
