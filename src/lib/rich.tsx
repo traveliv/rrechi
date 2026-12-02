@@ -18,7 +18,7 @@ export function plainText(text: string) {
   return text.replace(/\*\*/g, '').replace(/\n/g, ' ');
 }
 
-/** «Где мишка?» → «Где мишка?» в кавычках; [скобки] остаются внутри. */
+/** Название в кавычках: Где мишка? → «Где мишка?». */
 export function quoted(name: string) {
   return `«${name}»`;
 }

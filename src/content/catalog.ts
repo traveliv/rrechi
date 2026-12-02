@@ -6,9 +6,8 @@ import type { AgePage } from '@/content/ages/types';
 import { AGE_COMMON } from '@/content/age-common';
 import { GAMES } from '@/content/games';
 import type { Game } from '@/content/games-types';
-import { home } from '@/content/home';
-import { AGES, FOOTER, NAV, ROUTES, age, type AgeSlug } from '@/content/site';
-import { hasDraftMarks } from '@/lib/draft';
+import { AGES, ROUTES, age, type AgeSlug } from '@/content/site';
+import { SITE_IS_DRAFT } from '@/lib/draft';
 
 /** Страницы возраста, игры и адреса — в одном месте. */
 export const AGE_PAGES: Record<AgeSlug, AgePage> = {
@@ -54,12 +53,12 @@ export function minutes(n: number) {
   return `${n} ${word}`;
 }
 
-/** Пока в тексте страницы есть [скобки], она закрыта от поиска и не стоит в карте сайта (opora/08, раздел 1). */
-export function isAgePageDraft(slug: AgeSlug) {
-  return hasDraftMarks(AGE_PAGES[slug], gamesOf(slug), AGE_COMMON.now, AGE_COMMON.terms, home.specialist, NAV, FOOTER);
+/** Пока сайт — черновик, страница закрыта от поиска и не стоит в карте сайта (opora/08, раздел 1). */
+export function isAgePageDraft(_slug: AgeSlug) {
+  return SITE_IS_DRAFT;
 }
 
-/** Игра — черновик, пока есть [скобки] или нет шагов и «На что обратить внимание» от специалиста. */
+/** Игра — черновик, пока черновик весь сайт или у игры нет шагов и «На что обратить внимание» от специалиста. */
 export function isGamePageDraft(game: Game) {
-  return hasDraftMarks(game, AGE_COMMON.game.cta, NAV, FOOTER) || !game.steps || !game.look;
+  return SITE_IS_DRAFT || !game.steps || !game.look;
 }
