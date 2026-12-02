@@ -15,7 +15,8 @@
  * Ещё два случая:
  *   5) два слова в кавычках не рвутся: «что делает?»;
  *   6) короткое последнее слово (до шести букв) не остаётся одно на строке: «…два-три слова»;
- *   7) слово до двух букв в начале предложения держится за следующее: «…вдвоём. Мы не обещаем».
+ *   7) слово до двух букв в начале предложения держится за следующее: «…вдвоём. Мы не обещаем»;
+ *   8) фраза в кавычках до трёх слов и 20 знаков не рвётся: «Положи мишку спать».
  * Всё остальное переносит браузер: `text-wrap: pretty` у текста и `balance` у заголовков (globals.css).
  *
  * «~» остаётся для редких случаев, которых правило не знает: «Имя~Фамилия».
@@ -56,8 +57,13 @@ function shortTail(words: string[], i: number): boolean {
   return tail.length > 0 && tail.length <= 6 && !words[i].includes(NBSP);
 }
 
+/** Короткая фраза в кавычках (до трёх слов) — одна строка. Длинную держать нельзя: в узкой колонке она рвёт край. */
+function gluePhrases(text: string): string {
+  return text.replace(/«[^«»]{1,20}»/g, (m) => (m.split(' ').length <= 3 ? m.replace(/ /g, NBSP) : m));
+}
+
 export function typo(text: string): string {
-  const words = text.replace(/~/g, NBSP).split(' ');
+  const words = gluePhrases(text.replace(/~/g, NBSP)).split(' ');
   let out = words[0] ?? '';
   for (let i = 1; i < words.length; i++) {
     out += (glue(words[i - 1], words[i], words[i - 2] ?? '') || shortTail(words, i) ? NBSP : ' ') + words[i];
