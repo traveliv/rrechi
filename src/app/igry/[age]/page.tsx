@@ -2,7 +2,6 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AgeFirstScreen } from '@/components/blocks/AgeFirstScreen';
-import { AgeLinks } from '@/components/blocks/AgeLinks';
 import { Cta } from '@/components/blocks/Cta';
 import { Faq } from '@/components/blocks/Faq';
 import { HiddenInGame } from '@/components/blocks/HiddenInGame';
@@ -209,10 +208,7 @@ export default async function AgePageView({ params }: Props) {
           action={<StartAction age={slug} place="age_cta" tone="light" />}
         />
 
-        {/* Переходы на соседние страницы возраста (владелец, 3 декабря). */}
-        <div className="wrap">
-          <AgeLinks label={AGE_COMMON.otherAges} place="age_other" exclude={slug} />
-        </div>
+        {/* Переходов на другие страницы возраста в конце страницы нет: владелец, 3 декабря — «это очень плохо, давай пока удалим». */}
       </div>
     </div>
   );
