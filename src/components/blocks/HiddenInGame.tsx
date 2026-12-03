@@ -4,7 +4,6 @@ import type { AgePage } from '@/content/ages/types';
 import { AGE_COMMON } from '@/content/age-common';
 import type { Game } from '@/content/games-types';
 import { LINES } from '@/content/site';
-import { StepArrow } from '@/components/ui/icons';
 import { quoted } from '@/lib/rich';
 import s from './HiddenInGame.module.css';
 
@@ -33,7 +32,7 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
           {game.kit ? <p className={`t1 muted ${s.meta}`}>{game.kit}</p> : null}
         </div>
         <span className={s.step} aria-hidden="true">
-          <StepArrow />
+          <StepDown />
         </span>
         <p className={`t2 muted ${s.label} ${s.lp}`}>{t.phone[1]}</p>
         <ul className={s.rows}>
@@ -52,7 +51,7 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
           ))}
         </ul>
         <span className={s.step} aria-hidden="true">
-          <StepArrow />
+          <StepDown />
         </span>
         <p className={`t2 muted ${s.label} ${s.l4}`}>{t.labels[3]}</p>
         <div className={s.result} data-tone="dark">
@@ -61,5 +60,14 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
         </div>
       </div>
     </section>
+  );
+}
+
+/** Шеврон вниз между ступенями: широкий и плоский, приглушённый — украшение, не ссылка (владелец, 3 декабря). */
+function StepDown() {
+  return (
+    <svg viewBox="0 0 40 16" focusable="false">
+      <path d="M4 4l16 8 16-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
