@@ -66,8 +66,32 @@
   margin-top: var(--sp-2);
 }
 
+/* Телефон: шеврон вниз между ступенями — «что видите» → «что закладывает» → «итог».
+   Вместо отступа 24 под частью: 8, шеврон 24, 8 (владелец, 3 декабря). */
+.game,
+.rows {
+  margin-bottom: 8px;
+}
+
+.step {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: var(--c-ink);
+}
+
+.step svg {
+  width: 24px;
+  height: 24px;
+  transform: rotate(90deg);
+}
+
 
 @media (min-width: 1200px) {
+  .step {
+    display: none;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: 10fr 11fr 11fr 10fr;

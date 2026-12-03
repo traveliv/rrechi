@@ -4,13 +4,15 @@ import type { AgePage } from '@/content/ages/types';
 import { AGE_COMMON } from '@/content/age-common';
 import type { Game } from '@/content/games-types';
 import { LINES } from '@/content/site';
+import { StepArrow } from '@/components/ui/icons';
 import { quoted } from '@/lib/rich';
 import s from './HiddenInGame.module.css';
 
 /**
  * «Что прячется за игрой» (spec/03, раздел 10; принят 23 ноября): игра — что она закладывает
  * по линиям — что из этого вырастет — итог. Игра — пример без ссылки. Кнопки под блоком нет (бизнес-панель, 2 декабря).
- * Компьютер: четыре колонки с подписями сверху; телефон — подписи над каждой частью.
+ * Компьютер: четыре колонки с подписями сверху; телефон — подписи над каждой частью,
+ * между частями шеврон вниз: блок один, три ступени, читается сверху вниз (владелец, 3 декабря).
  */
 export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Game }) {
   const t = AGE_COMMON.hidden;
@@ -30,6 +32,9 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
           <p className="d3">{quoted(game.name)}</p>
           {game.kit ? <p className={`t1 muted ${s.meta}`}>{game.kit}</p> : null}
         </div>
+        <span className={s.step} aria-hidden="true">
+          <StepArrow />
+        </span>
         <p className={`t2 muted ${s.label} ${s.lp}`}>{t.phone[1]}</p>
         <ul className={s.rows}>
           {data.rows.map((row) => (
@@ -46,6 +51,9 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
             </li>
           ))}
         </ul>
+        <span className={s.step} aria-hidden="true">
+          <StepArrow />
+        </span>
         <p className={`t2 muted ${s.label} ${s.l4}`}>{t.labels[3]}</p>
         <div className={s.result} data-tone="dark">
           <p className="d3">{data.result.title}</p>
