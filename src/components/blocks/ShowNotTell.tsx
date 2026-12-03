@@ -39,14 +39,12 @@ export function ShowNotTell() {
         </div>
 
         <div className={`${s.example} ${tabStripClass}`} style={tabColor('#fff')} data-tone="dark">
-          <Tab label={example.tab} />
+          {/* Возраст — в закладке через точку по середине строки (владелец, 3 декабря). */}
+          <Tab label={`${example.tab}\u00a0· ${example.age}`} />
           <VideoPreview className={s.video} title={example.game} src={example.video.src} poster={example.video.poster} />
           <div className={s.exampleText}>
-            {/* Под видео три строки: подпись, заголовок, текст. */}
-            <p className={`t2 ${s.dim}`}>
-              {example.label} · {example.age}
-            </p>
-            <h3 className={`d3 ${s.game}`}>{example.game}</h3>
+            {/* Под видео две строки: название и подзаголовок. */}
+            <h3 className="d3">{example.game}</h3>
             <p className={`t1 ${s.exampleLead}`}>{example.text}</p>
           </div>
         </div>

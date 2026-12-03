@@ -75,14 +75,6 @@
   padding: 0 12px;
 }
 
-.dim {
-  color: var(--c-on-dark-2);
-}
-
-.game {
-  margin-top: var(--sp-2);
-}
-
 .exampleLead {
   margin-top: 8px;
 }
