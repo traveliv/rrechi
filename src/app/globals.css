@@ -240,6 +240,15 @@ video {
   display: none !important;
 }
 
+/* Метка группы над плитками (подпись Т2): до плиток 8 / 12; вторая метка в блоке — 24 / 40 от плиток выше. */
+.group-label {
+  margin-bottom: var(--sp-2);
+}
+
+.group-label-next {
+  margin-top: var(--sp-4);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
