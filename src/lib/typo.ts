@@ -14,9 +14,13 @@
  *   4) частицы «ли», «же», «бы».
  * Ещё два случая:
  *   5) два слова в кавычках не рвутся: «что делает?»;
- *   6) короткое последнее слово (до шести букв) не остаётся одно на строке: «…два-три слова»;
+ *   6) последнее слово не остаётся одно на строке, какой бы длины оно ни было (жёсткое правило, 3 декабря);
  *   7) слово до двух букв в начале предложения держится за следующее: «…вдвоём. Мы не обещаем»;
- *   8) фраза в кавычках до трёх слов и 20 знаков не рвётся: «Положи мишку спать».
+ *   8) фраза в кавычках до четырёх слов и 20 знаков не рвётся: «Где у мишки нос?».
+ *   9) ЖЁСТКОЕ ПРАВИЛО (владелец, 3 декабря): новое предложение не начинается в конце строки —
+ *      каждое следующее предложение с новой строки, во всех текстах всех страниц.
+ *      Фразу в кавычках («Где мишка? Вот мишка!») не делим. Перенос — «\n», его показывает
+ *      `white-space: pre-line` у body (globals.css).
  * Всё остальное переносит браузер: `text-wrap: pretty` у текста и `balance` у заголовков (globals.css).
  *
  * «~» остаётся для редких случаев, которых правило не знает: «Имя~Фамилия».
@@ -50,16 +54,34 @@ function glue(prev: string, next: string, before = ''): boolean {
   return false;
 }
 
-/** Короткое последнее слово держится за предыдущее — если в тексте хотя бы три слова. */
+/** Последнее слово держится за предыдущее — если в тексте хотя бы три слова (жёсткое правило: одно слово строкой не висит). */
 function shortTail(words: string[], i: number): boolean {
   if (i !== words.length - 1 || words.length < 3) return false;
   const tail = words[i].replace(new RegExp(`[^${LETTERS}]`, 'g'), '');
-  return tail.length > 0 && tail.length <= 6 && !words[i].includes(NBSP);
+  return tail.length > 0 && !words[i].includes(NBSP);
 }
 
-/** Короткая фраза в кавычках (до трёх слов) — одна строка. Длинную держать нельзя: в узкой колонке она рвёт край. */
-function gluePhrases(text: string): string {
-  return text.replace(/«[^«»]{1,20}»/g, (m) => (m.split(' ').length <= 3 ? m.replace(/ /g, NBSP) : m));
+/** Короткая фраза в кавычках (до четырёх слов и 20 знаков) — одна строка. Длинную держать нельзя: в узкой колонке она рвёт край. */
+export function gluePhrases(text: string): string {
+  return text.replace(/«[^«»]{1,20}»/g, (m) => (m.split(/[ \u00a0]/).length <= 4 ? m.replace(/ /g, NBSP) : m));
+}
+
+/** Пробел между предложениями → перенос строки. Внутри кавычек «…» не трогаем. */
+function sentenceBreaks(text: string): string {
+  let depth = 0;
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '«') depth++;
+    else if (ch === '»') depth = Math.max(0, depth - 1);
+    const endsSentence = /[.!?…]["»)]?$/.test(text.slice(Math.max(0, i - 2), i));
+    if (ch === ' ' && depth === 0 && endsSentence && /^[А-ЯЁA-Z0-9«]/.test(text[i + 1] ?? '')) {
+      out += '\n';
+      continue;
+    }
+    out += ch;
+  }
+  return out;
 }
 
 export function typo(text: string): string {
@@ -68,7 +90,7 @@ export function typo(text: string): string {
   for (let i = 1; i < words.length; i++) {
     out += (glue(words[i - 1], words[i], words[i - 2] ?? '') || shortTail(words, i) ? NBSP : ' ') + words[i];
   }
-  return out;
+  return sentenceBreaks(out);
 }
 
 /**

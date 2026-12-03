@@ -192,6 +192,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  white-space: pre-line; /* «\n» из lib/typo — новое предложение с новой строки (жёсткое правило переносов, 3 декабря) */
   background: var(--c-bg);
   color: var(--c-ink);
   font-family: var(--font);

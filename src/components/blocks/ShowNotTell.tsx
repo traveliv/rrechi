@@ -2,6 +2,7 @@ import { BlockHeader } from '@/components/ui/BlockHeader';
 import { AnswerArrow } from '@/components/ui/icons';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
 import { home } from '@/content/home';
+import { LINES } from '@/content/site';
 import { VideoPreview } from './VideoPreview';
 import s from './ShowNotTell.module.css';
 
@@ -44,7 +45,9 @@ export function ShowNotTell() {
           </ul>
         </div>
 
-        <div className={`${s.example} ${tabStripClass}`} style={tabColor('#fff')} data-tone="dark">
+        {/* Закладка — цвет линии игры, как у карточек игр на страницах возраста
+            (владелец, 3 декабря: «не белым, а другим цветом»; лавандовая сливалась с фоном страницы). */}
+        <div className={`${s.example} ${tabStripClass}`} style={tabColor(LINES[example.line].color)} data-tone="dark">
           {/* Возраст — в закладке через точку по середине строки (владелец, 3 декабря). */}
           <Tab label={`${example.tab}\u00a0· ${example.age}`} />
           <VideoPreview className={s.video} title={example.game} src={example.video.src} poster={example.video.poster} />
