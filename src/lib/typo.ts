@@ -84,6 +84,14 @@ function sentenceBreaks(text: string): string {
   return out;
 }
 
+/**
+ * Последнее слово — за предыдущим, когда текст собирается из частей в разметке
+ * («Понадобится: <b>любимая игрушка</b>»): typo() видит только часть и двух слов ему мало.
+ */
+export function glueTail(text: string): string {
+  return text.replace(/ (\S+)$/, `${NBSP}$1`);
+}
+
 export function typo(text: string): string {
   const words = gluePhrases(text.replace(/~/g, NBSP)).split(' ');
   let out = words[0] ?? '';

@@ -7,6 +7,7 @@ import { minutes, noteHref } from '@/content/catalog';
 import type { Game } from '@/content/games-types';
 import { LINES, age } from '@/content/site';
 import { rich } from '@/lib/rich';
+import { glueTail } from '@/lib/typo';
 import s from './GameCard.module.css';
 
 /**
@@ -34,7 +35,7 @@ export function GameCard({ game }: { game: Game }) {
         <p className={`t2 muted ${s.kit}`}>
           <OwnIcon name="box" size={20} className={s.kitIcon} />
           <span>
-            {t.kit} <b>{game.kit ?? t.stub.kit}</b>
+            {t.kit} <b>{glueTail(game.kit ?? t.stub.kit)}</b>
           </span>
         </p>
       </header>
