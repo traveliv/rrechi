@@ -47,16 +47,27 @@
 }
 
 .answer {
-  margin-top: auto;
-  padding: var(--plaque-pad);
-  border-radius: var(--plaque-r);
-  background: var(--c-bg);
-  font-weight: var(--plaque-weight);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--text-to-plaque); /* вопрос → ответ 16 / 24 */
 }
 
-/* От вопроса до плашки — как от текста до плашки в плитках линий: 16 / 24. */
-.question > p:first-child {
-  margin-bottom: var(--text-to-plaque);
+/* Значок ответа — стрелка «с хвостиком сверху» в лавандовом кружке, по первой строке. */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: calc((var(--t1-lh) - 26px) / 2);
+  border-radius: 50%;
+  background: var(--c-bg);
+}
+
+.mark svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* ---------- Пример: тёмная плитка с закладкой «Пример» ---------- */
@@ -96,6 +107,21 @@
 
   .questionGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .answer {
+    gap: 12px;
+  }
+
+  .mark {
+    width: 32px;
+    height: 32px;
+    margin-top: calc((var(--t1-lh) - 32px) / 2);
+  }
+
+  .mark svg {
+    width: 16px;
+    height: 16px;
   }
 
 
