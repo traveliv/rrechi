@@ -84,11 +84,13 @@
   display: none;
 }
 
-/* Карточки игр. Телефон: ряд вбок до краёв экрана, карточка 300, виден край следующей,
-   карточка встаёт к левому полю, полосы прокрутки нет — как галерея этапа 7. */
+/* Карточки игр. Телефон: ряд вбок до краёв экрана, видимая карточка — во всю ширину поля,
+   следующая выглядывает на 24 px (владелец, 3 декабря: «карточки мелкие»); карточка встаёт
+   к левому полю, полосы прокрутки нет. */
 .card {
   position: relative;
   z-index: 3;
+  container-type: inline-size;
   margin: var(--tile-gap) calc(-1 * var(--page-pad)) 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -111,7 +113,8 @@
 .game {
   position: relative;
   flex: none;
-  width: min(300px, calc(100vw - 2 * var(--page-pad) - 42px));
+  /* поле слева + карточка + промежуток + 24 px следующей = ширина ряда */
+  width: calc(100cqw - var(--page-pad) - var(--tile-gap) - 24px);
   min-width: 0;
   overflow: hidden;
   border-radius: var(--tile-r);
@@ -384,6 +387,7 @@
 
   /* Карточка игры — одна, игры сменяют друг друга на месте. */
   .card {
+    container-type: normal;
     margin: var(--tile-gap) 0 0;
     overflow: visible;
     scroll-snap-type: none;
