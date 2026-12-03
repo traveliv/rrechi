@@ -35,7 +35,8 @@ export function HiddenInGame({ data, game }: { data: AgePage['hidden']; game: Ga
           {data.rows.map((row) => (
             <li key={row.line} className={s.row}>
               <div className={s.fill} style={{ '--c': LINES[row.line].color } as CSSProperties}>
-                <p className="t2">{LINES[row.line].name}</p>
+                {/* Название линии на цвете линии — жирным, иначе теряется (владелец, 3 декабря). */}
+                <p className="t2 strong">{LINES[row.line].name}</p>
                 <p className={`t1 ${s.skill}`}>{row.skill}</p>
               </div>
               <div className={s.next}>
