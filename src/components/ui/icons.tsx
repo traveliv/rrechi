@@ -21,15 +21,6 @@ export function StepArrow({ className }: IconProps) {
   );
 }
 
-/** Значок ответа — стрелка в лавандовом кружке. */
-export function AnswerArrow({ className }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /** Значок сноски «i», 16 × 16. */
 export function InfoIcon({ className }: IconProps) {
   return (

@@ -1,5 +1,4 @@
 import { BlockHeader } from '@/components/ui/BlockHeader';
-import { AnswerArrow } from '@/components/ui/icons';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
 import { home } from '@/content/home';
 import { VideoPreview } from './VideoPreview';
@@ -30,14 +29,10 @@ export function ShowNotTell() {
           <ul className={s.questionGrid}>
             {show.questions.map((item) => (
               <li key={item.question} className={s.question}>
-                {/* Вопрос — подписью, ответ — текстом: жирное только у заголовков, кнопок и ссылок. */}
+                {/* Вопрос — подписью, ответ — в лавандовой плашке, как фраза в плитках линий: без значка,
+                    чтобы ответ не походил на ссылку и не сливался с вопросом на телефоне (комментарий владельца, 3 декабря). */}
                 <p className="t2 muted">{item.question}</p>
-                <p className={s.answer}>
-                  <span className={s.mark}>
-                    <AnswerArrow />
-                  </span>
-                  <span className="t1">{item.answer}</span>
-                </p>
+                <p className={`t1 ${s.answer}`}>{item.answer}</p>
               </li>
             ))}
           </ul>
