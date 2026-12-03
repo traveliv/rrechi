@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { gluePhrases } from './typo';
 
 /**
  * Строка содержимого → разметка: «**…**» — жирное (Т1 600), «\n» — перенос строки.
@@ -18,7 +19,7 @@ export function plainText(text: string) {
   return text.replace(/\*\*/g, '').replace(/\n/g, ' ');
 }
 
-/** Название в кавычках: Где мишка? → «Где мишка?». */
+/** Название в кавычках: Где мишка? → «Где мишка?». Короткое название не рвётся (жёсткое правило переносов). */
 export function quoted(name: string) {
-  return `«${name}»`;
+  return gluePhrases(`«${name}»`);
 }

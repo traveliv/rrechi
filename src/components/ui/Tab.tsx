@@ -8,8 +8,9 @@ import s from './Tab.module.css';
  * Плитка с закладкой получает класс tabStripClass и style={tabColor(цвет)}:
  * она рисует полосу и обрезает ярлык по своему скруглению. Отступ сверху задаёт сама плитка.
  */
-export function Tab({ label }: { label: string }) {
-  return <span className={`t2 ${s.tab}`}>{label}</span>;
+export function Tab({ label, light = false }: { label: string; light?: boolean }) {
+  // light — белый текст на тёмном ярлыке (закладка примера на главной, владелец, 3 декабря).
+  return <span className={`t2 ${s.tab}${light ? ` ${s.light}` : ''}`}>{label}</span>;
 }
 
 export const tabStripClass = s.strip;

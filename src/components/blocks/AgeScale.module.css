@@ -49,21 +49,11 @@
   gap: 8px;
 }
 
-/* Строка-ссылка внизу шага: «Игры для … ›» — как ссылка сайта, Т1 600 со стрелкой. */
-.go {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: var(--sp-3);
-  font-size: var(--t1-size);
-  line-height: var(--t1-lh);
-  font-weight: 600;
-}
-
+/* Шеврон — по строке числа, справа (владелец, 3 декабря: «вернуть шевроны»). */
 .arrow {
   flex: none;
-  width: 16px;
-  height: 16px;
+  margin-top: calc((var(--d2-lh) - 24px) / 2);
+  margin-left: auto;
   transition: transform 0.15s ease;
 }
 
@@ -169,23 +159,10 @@
 
   .bottom {
     position: relative;
-    display: flex;
-    flex-direction: column;
     margin: 0;
     padding: 40px 32px 32px;
     border-radius: 0;
     background: var(--c-fill);
-  }
-
-  /* Ссылки всех шагов — на одной линии внизу. */
-  .go {
-    margin-top: auto;
-    padding-top: 24px;
-  }
-
-  .arrow {
-    width: 20px;
-    height: 20px;
   }
 
   /* Отметка-точка 16, обводка 2. */

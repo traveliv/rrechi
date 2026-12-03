@@ -17,7 +17,7 @@ export function Hero() {
           <h1 id="hero-title" className={`d1 ${s.title}`}>
             {hero.titleLead}{' '}
             <span className={s.ageLine}>
-              <span className={s.age}>{hero.titleAge}</span>
+              <span className={`${s.age} shine`}>{hero.titleAge}</span>
             </span>
           </h1>
           <p className={`t1 ${s.lead}`}>{hero.lead}</p>

@@ -406,3 +406,21 @@
     gap: 16px;
   }
 }
+
+/* Метка периода — ссылка на страницу возраста: вид прежний, цель нажатия 44, при наведении — подчёркивание. */
+.periodLink {
+  position: relative;
+}
+
+.periodLink::after {
+  content: '';
+  position: absolute;
+  inset: calc((44px - var(--t2-lh)) / -2) -8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .periodLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

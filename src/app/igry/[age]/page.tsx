@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AgeFirstScreen } from '@/components/blocks/AgeFirstScreen';
@@ -84,6 +85,13 @@ export default async function AgePageView({ params }: Props) {
     return { line: l.line, text: l.text, nextLabel: l.nextLabel, game, href: gameHref(game) };
   });
 
+  // «Три раза в неделю»: главные игры — в порядке «Сейчас главное», остальные — как в содержании.
+  const mainSlugs = page.now.lines.map((l) => l.game);
+  const weekMain = mainSlugs
+    .map((g) => page.week.tiles.find((t) => t.game === g))
+    .filter((t): t is (typeof page.week.tiles)[number] => Boolean(t));
+  const weekMore = page.week.tiles.filter((t) => !mainSlugs.includes(t.game));
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -108,26 +116,34 @@ export default async function AgePageView({ params }: Props) {
           <TileGrid items={page.days.tiles.map((t) => ({ title: t.title, text: t.text, plaque: t.phrase }))} columns={3} />
         </section>
 
-        {/* «Три раза в неделю»: четыре линии, у каждой — бесплатная игра (вход на бесплатные игры возраста). */}
+        {/* «Три раза в неделю»: четыре линии, у каждой — бесплатная игра (вход на бесплатные игры возраста).
+            Сначала главные — игры из «Сейчас главное», под меткой «А ещё» — остальные (владелец, 3 декабря). */}
         <section className="wrap" aria-labelledby="week-title">
           <BlockHeader id="week-title" title={page.week.title} intro={page.week.intro} />
-          <TileGrid
-            columns={2}
-            items={page.week.tiles.map((t) => {
-              const game = games.find((g) => g.slug === t.game) ?? findGame(slug, t.game);
-              return {
-                title: t.title,
-                text: t.text,
-                line: t.line,
-                plaque: {
-                  href: gameHref(game),
-                  label: quoted(game.name),
-                  icon: 'video' as const,
-                  track: trackAttrs('game_click', { place: 'age_week', game: game.slug }),
-                },
-              };
-            })}
-          />
+          {[weekMain, weekMore].map((group, gi) => (
+            <Fragment key={gi}>
+              <p className={`t2 muted group-label${gi ? ' group-label-next' : ''}`}>
+                {gi ? AGE_COMMON.week.more : AGE_COMMON.week.main}
+              </p>
+              <TileGrid
+                columns={2}
+                items={group.map((t) => {
+                  const game = games.find((g) => g.slug === t.game) ?? findGame(slug, t.game);
+                  return {
+                    title: t.title,
+                    text: t.text,
+                    line: t.line,
+                    plaque: {
+                      href: gameHref(game),
+                      label: quoted(game.name),
+                      icon: 'video' as const,
+                      track: trackAttrs('game_click', { place: 'age_week', game: game.slug }),
+                    },
+                  };
+                })}
+              />
+            </Fragment>
+          ))}
           <div className="block-action">
             <StartAction age={slug} place="age_week" />
           </div>

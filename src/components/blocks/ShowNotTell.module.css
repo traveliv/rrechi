@@ -50,16 +50,17 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-top: var(--sp-2);
+  margin-top: var(--text-to-plaque); /* вопрос → ответ 16 / 24 */
 }
 
-/* Значок ответа — стрелка в кружке, по первой строке (spec/03, раздел 13). */
+/* Значок ответа — стрелка «с хвостиком сверху» в лавандовом кружке, по первой строке. */
 .mark {
   flex: none;
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
+  margin-top: calc((var(--t1-lh) - 26px) / 2);
   border-radius: 50%;
   background: var(--c-bg);
 }
@@ -85,16 +86,13 @@
   padding: 0 12px;
 }
 
-.dim {
-  color: var(--c-on-dark-2);
-}
-
-.game {
-  margin-top: var(--sp-2);
-}
-
 .exampleLead {
   margin-top: 8px;
+}
+
+/* Ссылка на страницу возраста — под текстом, как ссылка «Основы»: текст → ссылка 24 / 40. */
+.exampleLink {
+  margin-top: var(--sp-4);
 }
 
 @media (min-width: 1200px) {
@@ -123,13 +121,14 @@
   .mark {
     width: 32px;
     height: 32px;
-    margin-top: -1px;
+    margin-top: calc((var(--t1-lh) - 32px) / 2);
   }
 
   .mark svg {
     width: 16px;
     height: 16px;
   }
+
 
   .example {
     grid-column: 1 / -1;

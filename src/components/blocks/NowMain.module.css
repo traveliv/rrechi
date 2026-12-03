@@ -1,6 +1,7 @@
 /*
  * «Сейчас главное». Размеры — с доски `age-6-12-biz` (1440 / 390).
- * Телефон и планшет — карточки друг под другом; компьютер — колонки, стык и карточка игры рядом с видео.
+ * Телефон и планшет — слово специалиста, под ним игры двумя карточками вбок (владелец, 3 декабря, вариант 2);
+ * компьютер — колонки, стык и карточка игры рядом с видео.
  */
 
 .row {
@@ -22,7 +23,7 @@
 }
 
 .quote {
-  padding: 20px 20px 0;
+  padding: 20px;
 }
 
 .sign {
@@ -54,8 +55,9 @@
   color: var(--c-ink-2);
 }
 
+/* Строки линий — только на компьютере: там они переключают игру. На телефоне текст линии — в карточке игры. */
 .cols {
-  padding: 0 20px 20px;
+  display: none;
 }
 
 .col {
@@ -82,34 +84,45 @@
   display: none;
 }
 
-/* Карточка игры */
+/* Карточки игр. Телефон: ряд вбок до краёв экрана, карточка 300, виден край следующей,
+   карточка встаёт к левому полю, полосы прокрутки нет — как галерея этапа 7. */
 .card {
   position: relative;
   z-index: 3;
-  margin-top: var(--tile-gap);
-  overflow: hidden;
-  border-radius: var(--tile-r);
-  background: var(--c-tile);
+  margin: var(--tile-gap) calc(-1 * var(--page-pad)) 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-pad);
+  scrollbar-width: none;
   --play: 56px;
 }
 
+.card::-webkit-scrollbar {
+  display: none;
+}
+
 .stack {
-  display: grid;
-  isolation: isolate;
+  display: flex;
+  gap: var(--tile-gap);
+  width: max-content;
+  padding-inline: var(--page-pad);
 }
 
 .game {
   position: relative;
-  grid-area: 1 / 1;
+  flex: none;
+  width: min(300px, calc(100vw - 2 * var(--page-pad) - 42px));
   min-width: 0;
-  z-index: 2;
-  transition: visibility 0s linear 0s;
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background: var(--c-tile);
+  scroll-snap-align: start;
 }
 
-.game[data-off] {
-  z-index: 1;
-  visibility: hidden;
-  transition: visibility 0s linear 0.2s;
+/* Текст линии над названием игры — на телефоне; на компьютере он в колонке линии. */
+.lineNote {
+  order: 0;
+  margin-bottom: 8px;
 }
 
 .tabWrap {
@@ -150,31 +163,6 @@
   border-radius: var(--tile-r);
   background: var(--c-ink);
   --frame-r: 16px;
-}
-
-.next {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  margin-top: 0;
-  padding: 12px;
-  border-radius: 16px;
-  color: #fff;
-  text-align: left;
-  transition: background-color 0.15s ease;
-}
-
-.next:active {
-  background: rgb(255 255 255 / 0.08);
-}
-
-
-.nextArrow {
-  flex: none;
-  width: 20px;
-  height: 20px;
 }
 
 .do {
@@ -247,33 +235,6 @@
 
 .rest {
   margin-top: 4px;
-}
-
-/* Смена игры: прежнее гаснет за 0,09 с, новое проявляется за 0,11 с; тёмное окно видео не мигает. */
-.head,
-.do > *,
-.more,
-.next {
-  transition: opacity 0.11s ease-out 0.09s;
-}
-
-.game[data-off] .head,
-.game[data-off] .do > *,
-.game[data-off] .more,
-.game[data-off] .next {
-  opacity: 0;
-  transition: opacity 0.09s ease-in 0s;
-}
-
-.video,
-.do {
-  transition: opacity 0.11s ease-out 0.09s;
-}
-
-.game[data-off] .video,
-.game[data-off] .do {
-  opacity: 0;
-  transition: opacity 0s linear 0.2s;
 }
 
 /* ---------- Компьютер ---------- */
@@ -420,15 +381,74 @@
     transform: rotate(90deg);
   }
 
+
+  /* Карточка игры — одна, игры сменяют друг друга на месте. */
   .card {
-    margin-top: var(--tile-gap);
-    padding: 32px;
+    margin: var(--tile-gap) 0 0;
     overflow: visible;
+    scroll-snap-type: none;
+    border-radius: var(--tile-r);
+    background: var(--c-tile);
+  }
+
+  .stack {
+    display: grid;
+    width: auto;
+    padding: 0;
+    isolation: isolate;
+  }
+
+  .game {
+    grid-area: 1 / 1;
+    width: auto;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    z-index: 2;
+    transition: visibility 0s linear 0s;
+  }
+
+  .game[data-off] {
+    z-index: 1;
+    visibility: hidden;
+    transition: visibility 0s linear 0.2s;
+  }
+
+  .lineNote {
+    display: none;
+  }
+
+  /* Смена игры: прежнее гаснет за 0,09 с, новое проявляется за 0,11 с; тёмное окно видео не мигает. */
+  .head,
+  .do > *,
+  .more {
+    transition: opacity 0.11s ease-out 0.09s;
+  }
+
+  .game[data-off] .head,
+  .game[data-off] .do > *,
+  .game[data-off] .more {
+    opacity: 0;
+    transition: opacity 0.09s ease-in 0s;
+  }
+
+  .video,
+  .do {
+    transition: opacity 0.11s ease-out 0.09s;
+  }
+
+  .game[data-off] .video,
+  .game[data-off] .do {
+    opacity: 0;
+    transition: opacity 0s linear 0.2s;
+  }
+
+  .card {
+    padding: 32px;
     --play: 72px;
   }
 
-  .tabWrap,
-  .next {
+  .tabWrap {
     display: none;
   }
 
@@ -503,10 +523,6 @@
 @media (hover: hover) and (pointer: fine) {
   .col[aria-pressed='false']:hover .gameRow {
     background: var(--c-bg);
-  }
-
-  .next:hover {
-    background: rgb(255 255 255 / 0.08);
   }
 }
 

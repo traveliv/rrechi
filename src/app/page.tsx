@@ -53,7 +53,7 @@ export default function HomePage() {
           <TileGrid items={home.lines.items} columns={2} />
         </section>
         <section className="wrap" aria-labelledby="day-title">
-          <BlockHeader id="day-title" title={home.day.title} />
+          <BlockHeader id="day-title" title={home.day.title} intro={home.day.intro} />
           <TileGrid items={home.day.items} columns={3} />
         </section>
         <AgeScale />

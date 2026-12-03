@@ -21,11 +21,18 @@ export function StepArrow({ className }: IconProps) {
   );
 }
 
-/** Значок ответа — стрелка в лавандовом кружке. */
+/** Значок ответа — стрелка «с хвостиком сверху» (↳), в лавандовом кружке. */
 export function AnswerArrow({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M4.5 2.5v5a3 3 0 0 0 3 3h5M10 8l2.5 2.5L10 13"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

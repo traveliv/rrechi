@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { BlockHeader } from '@/components/ui/BlockHeader';
 import { MoreLink } from '@/components/ui/MoreLink';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
@@ -9,6 +9,7 @@ import { AGE_COMMON } from '@/content/age-common';
 import type { Game } from '@/content/games-types';
 import { LINES, type Line } from '@/content/site';
 import { trackAttrs } from '@/lib/analytics';
+import { glueTail } from '@/lib/typo';
 import { quoted, rich } from '@/lib/rich';
 import { VideoPreview } from './VideoPreview';
 import s from './NowMain.module.css';
@@ -20,12 +21,22 @@ export type NowItem = { line: Line; text: string; nextLabel?: string; game: Game
  * Компьютер: сверху слово специалиста, под ним две линии колонками, у каждой — её игра;
  * выбранная полоса залита цветом линии, и цвет уходит под карточку игры (стык).
  * Смена игры в два такта: 0,09 + 0,11 с (владелец, 11 ноября).
- * Телефон: та же плитка списком, карточка игры — с закладкой линии; переход ко второй игре — под видео,
- * одной строкой «Другая игра: …» (бизнес-панель, 2 декабря: подпись читалась как название видео).
+ * Телефон: в плитке — слово специалиста; игры — двумя карточками вбок, у каждой закладка линии
+ * и текст линии над названием (владелец, 3 декабря: на телефоне строки линий были «условным
+ * разделением» — выбран вариант 2 с доски `age-now-options`). Переключателя на телефоне нет.
  * Карточка — пример (вариант Б): полное — на странице игры. Метки «Пример» нет (владелец, 2 декабря).
  */
 export function NowMain({ title, quote, items }: { title: string; quote: string; items: NowItem[] }) {
   const [active, setActive] = useState(0);
+  // Скрытая игра выключена только на компьютере: на телефоне видны обе карточки.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia('(min-width: 1200px)');
+    const on = () => setWide(m.matches);
+    on();
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
   const uid = useId();
   const t = AGE_COMMON.now;
   const color = (i: number) => LINES[items[i].line].color;
@@ -100,7 +111,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
           <div className={s.stack}>
             {items.map((item, i) => {
               const off = active !== i;
-              const other = items[(i + 1) % items.length];
+              const hidden = wide && off;
               const { game } = item;
               return (
                 <article
@@ -109,8 +120,8 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                   className={s.game}
                   data-now-game={i}
                   data-off={off || undefined}
-                  aria-hidden={off || undefined}
-                  inert={off}
+                  aria-hidden={hidden || undefined}
+                  inert={hidden}
                   aria-labelledby={`${uid}-n${i}`}
                 >
                   <div className={`${s.tabWrap} ${tabStripClass}`} style={tabColor(color(i))}>
@@ -126,23 +137,11 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                         poster={game.video?.poster}
                         place="age_now"
                       />
-                      {items.length > 1 ? (
-                        <button
-                          type="button"
-                          className={s.next}
-                          data-now-next={(i + 1) % items.length}
-                          onClick={() => setActive((i + 1) % items.length)}
-                        >
-                          <span className={`t1 strong ${s.nextName}`}>
-                            {t.other}: {quoted(other.game.name)}
-                          </span>
-                          <StepArrow className={s.nextArrow} />
-                        </button>
-                      ) : null}
                     </div>
 
                     <div className={s.right}>
                       <div className={s.head}>
+                        <p className={`t2 muted ${s.lineNote}`}>{item.text}</p>
                         <h3 id={`${uid}-n${i}`} className={`d3 ${s.name}`}>
                           {game.name}
                         </h3>
@@ -154,7 +153,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                         <p className={`t2 muted ${s.kit}`}>
                           <OwnIcon name="box" size={20} className={s.kitIcon} />
                           <span>
-                            {AGE_COMMON.game.kit} <b>{game.kit ?? AGE_COMMON.game.stub.kit}</b>
+                            {AGE_COMMON.game.kit} <b>{glueTail(game.kit ?? AGE_COMMON.game.stub.kit)}</b>
                           </span>
                         </p>
                         <ol className={s.steps}>
