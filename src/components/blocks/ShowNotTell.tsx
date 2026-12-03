@@ -1,7 +1,10 @@
 import { BlockHeader } from '@/components/ui/BlockHeader';
 import { AnswerArrow } from '@/components/ui/icons';
+import { MoreLink } from '@/components/ui/MoreLink';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
 import { home } from '@/content/home';
+import { age } from '@/content/site';
+import { trackAttrs } from '@/lib/analytics';
 import { VideoPreview } from './VideoPreview';
 import s from './ShowNotTell.module.css';
 
@@ -53,6 +56,13 @@ export function ShowNotTell() {
             {/* Под видео две строки: название и подзаголовок. */}
             <h3 className="d3">{example.game}</h3>
             <p className={`t1 ${s.exampleLead}`}>{example.text}</p>
+            <MoreLink
+              href={age(example.ageSlug).href}
+              className={s.exampleLink}
+              {...trackAttrs('age_click', { place: 'home_example', age: example.ageSlug })}
+            >
+              {age(example.ageSlug).games}
+            </MoreLink>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { AGE_COMMON } from '@/content/age-common';
 import { minutes, noteHref } from '@/content/catalog';
 import type { Game } from '@/content/games-types';
 import { LINES, age } from '@/content/site';
+import { trackAttrs } from '@/lib/analytics';
 import { rich } from '@/lib/rich';
 import { glueTail } from '@/lib/typo';
 import s from './GameCard.module.css';
@@ -27,7 +28,12 @@ export function GameCard({ game }: { game: Game }) {
       <Tab label={line.name} />
 
       <header className={s.head}>
-        <p className={`t2 strong ${s.period}`}>{game.period ?? age(game.age).label}</p>
+        {/* Метка периода ведёт на страницу возраста (владелец, 3 декабря: «переходы изо всех точек»). */}
+        <p className={`t2 strong ${s.period}`}>
+          <Link href={age(game.age).href} className={s.periodLink} {...trackAttrs('age_click', { place: 'game_period', age: game.age })}>
+            {game.period ?? age(game.age).label}
+          </Link>
+        </p>
         <h1 id="game-title" className={`d2 ${s.title}`}>
           {game.name}
         </h1>

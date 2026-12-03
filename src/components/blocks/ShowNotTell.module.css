@@ -90,6 +90,11 @@
   margin-top: 8px;
 }
 
+/* Ссылка на страницу возраста — под текстом, как ссылка «Основы»: текст → ссылка 24 / 40. */
+.exampleLink {
+  margin-top: var(--sp-4);
+}
+
 @media (min-width: 1200px) {
   .grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
