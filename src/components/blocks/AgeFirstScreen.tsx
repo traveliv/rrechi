@@ -19,7 +19,7 @@ export function AgeFirstScreen({ age, page, pill }: { age: AgeSlug; page: AgePag
 
   return (
     <section className={`wrap ${s.hero}`} aria-labelledby="age-title">
-      <p className={s.pill}>
+      <p className={`${s.pill} shine`}>
         <span>{AGE_COMMON.pill}</span>
         <span className="visually-hidden">: </span>
         <i className={s.dot} style={{ '--a': a, '--b': b } as CSSProperties} aria-hidden="true" />
