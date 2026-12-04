@@ -7,7 +7,7 @@
   margin-top: 0;
 }
 
-/* Телефон: подписи ступеней — внутри частей (владелец, 4 декабря), снаружи их нет. */
+/* Телефон: подписей над частями нет — подпись ступени закладкой в углу части (владелец, 4 декабря). */
 .l1,
 .l2,
 .l3,
@@ -15,41 +15,48 @@
   display: none;
 }
 
-.inLabel {
-  margin-bottom: 8px;
+.inTab {
+  display: contents;
 }
 
-.inLabelDark {
-  color: var(--c-on-dark-2);
-}
-
-/* Телефон: три части — игра, навыки, итог. Между ними шеврон: от части до шеврона и от шеврона до части по 4. */
+/* Между ступенями шеврон: от части до шеврона и от шеврона до части по 8 (владелец, 4 декабря: «чуть больше»). */
 .game,
-.skills {
-  margin-bottom: var(--sp-1);
+.rows {
+  margin-bottom: var(--sp-2);
 }
 
+/* background-color, а не background: полосу закладки рисует background-image (ui/Tab). */
 .game,
-.skills,
 .result {
-  padding: var(--tile-pad);
+  padding: calc(var(--tab-h) + 16px) var(--tile-pad) var(--tile-pad);
   border-radius: var(--tile-r);
-  background: var(--c-tile);
+  background-color: var(--c-tile);
 }
 
 .meta {
   margin-top: var(--sp-2);
 }
 
-/* Навыки — одна белая часть: три цветные линии, под каждой «Из этого вырастет». */
+/* Линии — отдельные карточки, как раньше (владелец, 4 декабря). */
 .rows {
   display: grid;
-  gap: 20px;
+  gap: var(--tile-gap);
+}
+
+.row {
+  overflow: hidden;
+  border-radius: var(--tile-r);
+  background-color: var(--c-tile);
+}
+
+/* Первая карточка линий несёт закладку «Что закладывает игра». */
+.rowFirst {
+  padding-top: calc(var(--tab-h) + 12px);
 }
 
 .fill {
-  padding: 12px 16px;
-  border-radius: 16px;
+  padding: 16px 20px;
+  border-radius: var(--tile-r);
   background: var(--c);
 }
 
@@ -59,11 +66,11 @@
 }
 
 .next {
-  padding: 8px 16px 0;
+  padding: 20px;
 }
 
 .result {
-  background: var(--c-ink);
+  background-color: var(--c-ink);
   color: #fff;
 }
 
@@ -76,7 +83,7 @@
 .step {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--sp-1);
+  margin-bottom: var(--sp-2);
   color: var(--c-ink);
   opacity: 0.4;
 }
@@ -88,13 +95,24 @@
 
 @media (min-width: 1200px) {
   .step,
-  .inLabel {
+  .inTab {
     display: none;
   }
 
-  /* Навыки на компьютере — сразу ряды сетки, без общей белой части. */
-  .skills {
-    display: contents;
+  /* Закладки ступеней — только на телефоне. */
+  .game,
+  .result,
+  .rowFirst {
+    background-image: none;
+  }
+
+  .game,
+  .result {
+    padding: var(--tile-pad);
+  }
+
+  .rowFirst {
+    padding-top: 0;
   }
 
   .grid {
@@ -156,14 +174,10 @@
   .row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: hidden;
-    border-radius: var(--tile-r);
-    background: var(--c-tile);
   }
 
   .fill {
     padding: 24px 32px;
-    border-radius: var(--tile-r);
   }
 
   .next {
