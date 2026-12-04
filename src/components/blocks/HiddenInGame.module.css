@@ -1,4 +1,4 @@
-/* Метка группы: подпись Т2, до плиток 12 / 8, над ней 40 / 24. */
+/* Метка группы — только на компьютере: подпись над колонкой, до плиток 12. */
 .label {
   margin-bottom: var(--sp-2);
 }
@@ -7,18 +7,31 @@
   margin-top: 0;
 }
 
+/* Телефон: подписи ступеней — внутри частей (владелец, 4 декабря), снаружи их нет. */
+.l1,
 .l2,
-.l3 {
+.l3,
+.l4 {
   display: none;
 }
 
-.game,
-.rows,
-.result {
-  margin-bottom: var(--sp-4);
+.inLabel {
+  margin-bottom: 8px;
 }
 
-.game {
+.inLabelDark {
+  color: var(--c-on-dark-2);
+}
+
+/* Телефон: три части — игра, навыки, итог. Между ними шеврон: от части до шеврона и от шеврона до части по 4. */
+.game,
+.skills {
+  margin-bottom: var(--sp-1);
+}
+
+.game,
+.skills,
+.result {
   padding: var(--tile-pad);
   border-radius: var(--tile-r);
   background: var(--c-tile);
@@ -28,20 +41,15 @@
   margin-top: var(--sp-2);
 }
 
+/* Навыки — одна белая часть: три цветные линии, под каждой «Из этого вырастет». */
 .rows {
   display: grid;
-  gap: var(--tile-gap);
-}
-
-.row {
-  overflow: hidden;
-  border-radius: var(--tile-r);
-  background: var(--c-tile);
+  gap: 20px;
 }
 
 .fill {
-  padding: 16px 20px;
-  border-radius: var(--tile-r);
+  padding: 12px 16px;
+  border-radius: 16px;
   background: var(--c);
 }
 
@@ -51,27 +59,16 @@
 }
 
 .next {
-  padding: 20px;
+  padding: 8px 16px 0;
 }
 
 .result {
-  margin-bottom: 0;
-  padding: var(--tile-pad);
-  border-radius: var(--tile-r);
   background: var(--c-ink);
   color: #fff;
 }
 
 .resultText {
   margin-top: var(--sp-2);
-}
-
-/* Телефон: шеврон вниз между ступенями — «что видите» → «что закладывает» → «итог».
-   Владелец, 3 декабря (вечер): «меньше отступы между этапами, чтобы выглядели как один блок, шевроны оставить» —
-   от части до шеврона и от шеврона до подписи по 4: ступени читаются одной лесенкой. */
-.game,
-.rows {
-  margin-bottom: var(--sp-1);
 }
 
 /* Владелец, 3 декабря: «шевроны шире, прозрачность чуть меньше — они декоративные, не ссылки;
@@ -89,10 +86,15 @@
   height: 16px;
 }
 
-
 @media (min-width: 1200px) {
-  .step {
+  .step,
+  .inLabel {
     display: none;
+  }
+
+  /* Навыки на компьютере — сразу ряды сетки, без общей белой части. */
+  .skills {
+    display: contents;
   }
 
   .grid {
@@ -112,6 +114,7 @@
   }
 
   .l1 {
+    display: block;
     grid-area: l1;
   }
 
@@ -126,10 +129,10 @@
   }
 
   .l4 {
+    display: block;
     grid-area: l4;
   }
 
-  .lp,
   .nextLabel {
     display: none;
   }
@@ -153,10 +156,14 @@
   .row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: var(--tile-r);
+    background: var(--c-tile);
   }
 
   .fill {
     padding: 24px 32px;
+    border-radius: var(--tile-r);
   }
 
   .next {
