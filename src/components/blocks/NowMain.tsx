@@ -2,13 +2,11 @@
 
 import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { BlockHeader } from '@/components/ui/BlockHeader';
-import { MoreLink } from '@/components/ui/MoreLink';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
 import { OwnIcon, StepArrow, VideoIcon } from '@/components/ui/icons';
 import { AGE_COMMON } from '@/content/age-common';
 import type { Game } from '@/content/games-types';
 import { LINES, type Line } from '@/content/site';
-import { trackAttrs } from '@/lib/analytics';
 import { glueTail } from '@/lib/typo';
 import { quoted, rich } from '@/lib/rich';
 import { VideoPreview } from './VideoPreview';
@@ -166,14 +164,6 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
                             </li>
                           ))}
                         </ol>
-                      </div>
-
-                      <div className={s.more}>
-                        <MoreLink href={item.href} {...trackAttrs('game_click', { place: 'age_now', game: game.slug })}>
-                          {t.open}
-                          <span className="visually-hidden">: {quoted(game.name)}</span>
-                        </MoreLink>
-                        <p className={`t2 muted ${s.rest}`}>{t.rest}</p>
                       </div>
                     </div>
                   </div>

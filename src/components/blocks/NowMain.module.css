@@ -234,15 +234,6 @@
   font-weight: 600;
 }
 
-.more {
-  order: 4;
-  padding: 0 20px 20px;
-}
-
-.rest {
-  margin-top: 4px;
-}
-
 /* ---------- Компьютер ---------- */
 @media (min-width: 1200px) {
   .joint {
@@ -427,14 +418,12 @@
 
   /* Смена игры: прежнее гаснет за 0,09 с, новое проявляется за 0,11 с; тёмное окно видео не мигает. */
   .head,
-  .do > *,
-  .more {
+  .do > * {
     transition: opacity 0.11s ease-out 0.09s;
   }
 
   .game[data-off] .head,
-  .game[data-off] .do > *,
-  .game[data-off] .more {
+  .game[data-off] .do > * {
     opacity: 0;
     transition: opacity 0.09s ease-in 0s;
   }
@@ -519,11 +508,6 @@
     margin-top: 0;
     background: var(--c-ink);
     color: #fff;
-  }
-
-  .more {
-    margin-top: 16px;
-    padding: 0;
   }
 }
 
