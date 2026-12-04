@@ -36,7 +36,7 @@
   background: radial-gradient(circle at 13px 13px, transparent 12px, var(--tab-color) 12.5px);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .tab {
     padding: 0 24px;
     border-radius: 0 0 16px 0;

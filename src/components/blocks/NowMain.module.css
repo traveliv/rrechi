@@ -235,7 +235,7 @@
 }
 
 /* ---------- Компьютер ---------- */
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .joint {
     display: block;
     position: absolute;
@@ -526,5 +526,12 @@
   .game,
   .game * {
     transition: none !important;
+  }
+}
+
+/* Планшет: видео и «Что делать» пополам — шагам не тесно. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }

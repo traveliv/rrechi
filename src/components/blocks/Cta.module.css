@@ -13,7 +13,7 @@
   color: var(--c-on-dark-2);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .tile {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;

@@ -90,6 +90,24 @@
   margin-top: 8px;
 }
 
+/* Планшет: статья и вопросы друг под другом, вопросы — два на два; пример — видео и текст рядом. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .questionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .example {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 24px;
+    padding: calc(var(--tab-h) + 16px) 32px 16px 16px;
+  }
+
+  .exampleText {
+    padding: 0;
+  }
+}
+
 @media (min-width: 1200px) {
   .grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

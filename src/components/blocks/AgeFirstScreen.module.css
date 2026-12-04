@@ -29,7 +29,7 @@
 }
 
 /* Ручной перенос в заголовке — только на компьютере. */
-@media (max-width: 1199px) {
+@media (max-width: 767px) {
   .br {
     display: none;
   }
@@ -44,7 +44,7 @@
   margin-top: var(--sp-4);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .pill {
     gap: 10px;
     height: 48px;

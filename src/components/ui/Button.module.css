@@ -51,7 +51,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .button {
     width: auto;
   }

@@ -41,7 +41,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .list,
   .item {
     gap: 0 8px;

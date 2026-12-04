@@ -29,7 +29,7 @@ export function NowMain({ title, quote, items }: { title: string; quote: string;
   // Скрытая игра выключена только на компьютере: на телефоне видны обе карточки.
   const [wide, setWide] = useState(false);
   useEffect(() => {
-    const m = window.matchMedia('(min-width: 1200px)');
+    const m = window.matchMedia('(min-width: 768px)');
     const on = () => setWide(m.matches);
     on();
     m.addEventListener('change', on);

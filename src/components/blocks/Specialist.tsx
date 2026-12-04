@@ -20,7 +20,7 @@ export function Specialist({ action }: { action?: ReactNode } = {}) {
               src={specialist.photo.src}
               alt={specialist.photo.alt}
               fill
-              sizes="(min-width: 1200px) 650px, (min-width: 768px) 720px, 100vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               className={s.image}
             />
           ) : (

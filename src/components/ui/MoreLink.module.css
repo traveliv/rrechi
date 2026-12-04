@@ -28,7 +28,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .arrow {
     width: 20px;
     height: 20px;

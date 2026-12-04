@@ -10,7 +10,7 @@
   margin-top: 2px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .icon {
     margin-top: 3px;
   }

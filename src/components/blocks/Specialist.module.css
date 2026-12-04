@@ -61,7 +61,7 @@
   color: var(--c-on-dark-2);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -111,4 +111,11 @@
 
 .action {
   margin-top: var(--sp-4);
+}
+
+/* Планшет: колонка подписи у фактов уже — значениям не тесно. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .fact {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
 }
