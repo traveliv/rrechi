@@ -2,7 +2,6 @@ import { BlockHeader } from '@/components/ui/BlockHeader';
 import { AnswerArrow } from '@/components/ui/icons';
 import { Tab, tabColor, tabStripClass } from '@/components/ui/Tab';
 import { home } from '@/content/home';
-import { AgeLinks } from './AgeLinks';
 import { VideoPreview } from './VideoPreview';
 import s from './ShowNotTell.module.css';
 
@@ -56,9 +55,6 @@ export function ShowNotTell() {
             <p className={`t1 ${s.exampleLead}`}>{example.text}</p>
           </div>
         </div>
-      </div>
-      <div className={s.ages}>
-        <AgeLinks label={show.agesLabel} place="home_example" />
       </div>
     </section>
   );

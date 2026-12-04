@@ -90,11 +90,6 @@
   margin-top: 8px;
 }
 
-/* Все возрасты — под плиткой примера: от плитки 24 / 40, как метка группы. */
-.ages {
-  margin-top: var(--sp-4);
-}
-
 @media (min-width: 1200px) {
   .grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
